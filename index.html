@@ -161,7 +161,7 @@ const sm=i=>{const own=SETS[s.look||''];if(!own)return sm0(i);const d=own[i].spl
 const pix=t=>String(t).split(/(:\)|:\(|;\)|:D|<3)/).map((x,i)=>i%2?sm(codes.indexOf(x)):esc(x)).join('');
 const bar=()=>`<div class="sms">${codes.map((c,i)=>`<button type="button" data-sm="${i}">${sm(i)}</button>`).join('')}</div>`;
 let open=false;
-const stk=t=>{if(t.startsWith('#au:'))return `<audio controls src="${esc(t.slice(4))}"></audio>`;const x=/^#st(\d+)$/.exec(t),u=x&&(s.stickers||[])[x[1]];return u?`<img class="big" alt="стикер" src="${u}">`:pix(t)};
+let stk=t=>{if(t.startsWith('#au:'))return `<audio controls src="${esc(t.slice(4))}"></audio>`;const x=/^#st(\d+)$/.exec(t),u=x&&(s.stickers||[])[x[1]];return u?`<img class="big" alt="стикер" src="${u}">`:pix(t)};
 let picker=false;
 const stick=()=>`<div class="sms"><button type="button" data-pick="1">Стикеры</button></div>`;
 const sheet=()=>`<div class="win" role="dialog" aria-label="Стикеры"><div class="box"><button type="button" data-pick="0">✕ Закрыть</button><p><b>Мои стикеры</b></p><div class="grid">${(s.stickers||[]).map((u,i)=>`<button type="button" data-st="${i}"><img class="mini" alt="стикер ${i+1}" src="${u}"></button>`).join('')}</div>${(s.stickers||[]).length?'':'<p>Стикеров пока нет. Создайте первый из фото.</p>'}<p><label class="file">+ Стикер из фото<input type="file" accept="image/*" id="stk" hidden></label></p></div></div>`;
@@ -207,36 +207,80 @@ boom.onclick=()=>{s.boom=1;save();check();document.body.classList.add('shake');s
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import {getFirestore,collection,doc,setDoc,addDoc,onSnapshot,query,orderBy,limitToLast,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,getDoc,writeBatch,arrayUnion,arrayRemove,onSnapshot,query,orderBy,limitToLast,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyAoWuPloI-lVSDHR3t5U7SSsZXsh9sCsVA",authDomain:"pixel-messenger-17eb5.firebaseapp.com",projectId:"pixel-messenger-17eb5",appId:"1:745050074126:web:26d8840e5f05f7c4ac605f"});
 const au=getAuth(app),db=getFirestore(app);
-let me=null,users=[],peer=null,list=[],offU,offM,note='',nickNew='';
+let me=null,users=[],peer=null,list=[],offU,offM,note='',nickNew='',posts=[],wall=[],view=null,admin=false,banned=[],found='',offs=[],offW,loaded=false;
 const cid=()=>[me,peer.id].sort().join('_');
 const fail=e=>{note='Ошибка: '+(e.code||e.message);draw()};
-onAuthStateChanged(au,u=>{offU?.();offM?.();me=u?u.uid:null;peer=null;users=[];s.in=!!u;note='';
-if(u)offU=onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,nick:String(d.data().nick)}));const mine=users.find(x=>x.id==me);if(mine){s.name=mine.nick;save()}if(tab=='chat')draw()},fail);
+const U=id=>users.find(x=>x.id==id)||{id,nick:'?',user:''};
+const pic=u=>`<img class="ava" alt="" src="${String(u.ava||'').startsWith('data:image/')?esc(u.ava):face}">`;
+const who=id=>{const u=U(id);return `<button class="dm" data-x="open" data-id="${esc(id)}">${pic(u)}<span><b>${esc(u.nick)}</b><br>@${esc(u.user||'')}</span></button>`};
+const redraw=()=>draw();
+function watchWall(){offW?.();wall=[];if(view)offW=onSnapshot(query(collection(db,'users',view,'wall'),orderBy('at','desc'),limit(50)),q=>{wall=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail)}
+onAuthStateChanged(au,u=>{offs.forEach(f=>f());offs=[];offM?.();offW?.();me=u?u.uid:null;view=me;peer=null;users=[];posts=[];admin=false;loaded=false;s.in=!!u;note='';
+if(u){offs.push(onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));loaded=true;const x=U(me);if(x.user){s.name=x.nick;s.ava=x.ava||'';s.user=x.user;admin=x.user.toLowerCase()=='nyvixie';save()}redraw()},fail),
+onSnapshot(query(collection(db,'posts'),orderBy('at','desc'),limit(30)),q=>{posts=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail),
+onSnapshot(collection(db,'banned'),q=>{banned=q.docs.map(d=>d.id);redraw()},fail));watchWall()}
 save();draw()});
+async function claim(nick,user){if(!/^[A-Za-z0-9_]{3,20}$/.test(user))throw{code:'юзернейм: 3–20 латинских букв, цифр или _'};const key=user.toLowerCase();if((await getDoc(doc(db,'usernames',key))).exists())throw{code:'этот юзернейм занят'};const b=writeBatch(db);b.set(doc(db,'usernames',key),{uid:me||au.currentUser.uid});b.set(doc(db,'users',au.currentUser.uid),{nick,user},{merge:true});await b.commit()}
+const postHtml=p=>`<div class="box post">${who(p.uid)}<p>${pix(String(p.text||''))}</p>${String(p.img||'').startsWith('data:image/')?`<img class="media" alt="фото" src="${esc(p.img)}">`:''}<button data-x="like" data-id="${p.id}">♥ ${(p.likes||[]).length}</button>${p.uid==me||admin?` <button data-x="delpost" data-id="${p.id}">Удалить</button>`:''}${(p.comments||[]).map(c=>`<p class="com"><b>${esc(U(c.uid).nick)}:</b> ${pix(String(c.text))}</p>`).join('')}<form data-f="ncom" data-id="${p.id}" class="row"><input name="t" data-k="c${p.id}" placeholder="Комментарий" maxlength="300"><button>OK</button></form></div>`;
+const composer=`<div class="box"><form data-f="npost" class="row"><input name="t" data-k="post" placeholder="Что нового?" maxlength="1000"><button>Отправить</button></form><p><label class="file">Фото к посту<input type="file" accept="image/*" id="nphoto" hidden></label></p></div>`;
+function screen(){const mine=U(me),friends=mine.friends||[];
+if(tab=='feed')return composer+(posts.map(postHtml).join('')||'<div class="box">Постов пока нет.</div>');
+if(tab=='friends'){const f=users.find(x=>x.user&&x.user.toLowerCase()==found);const ids=[...new Set([...friends,...users.filter(x=>(x.friends||[]).includes(me)).map(x=>x.id)])];
+return `<div class="box"><b>Найти по юзернейму</b><form data-f="nfind" class="row"><input name="t" data-k="find" placeholder="@юзернейм"><button>Найти</button></form>${found?(f?who(f.id):'<p>Никого не нашлось.</p>'):''}</div><div class="box"><b>Друзья</b>${ids.map(who).join('')||'<p>Пока никого.</p>'}</div>`}
+const u=U(view),isMe=view==me;
+return `<div class="box">${pic(u)} <b>${esc(u.nick)}</b><p>@${esc(u.user||'')}${u.user?.toLowerCase()=='nyvixie'?' · админ':''}</p>${isMe?`<label class="file">Сменить аватар<input type="file" accept="image/*" id="nava" hidden></label><p><textarea id="nbio" data-k="bio" maxlength="200" placeholder="О себе">${esc(u.bio||'')}</textarea></p><button data-out="1">Выйти</button>`:`<p>${esc(u.bio||'')}</p><button data-x="friend" data-id="${esc(view)}">${friends.includes(view)?'Убрать из друзей':'Добавить в друзья'}</button> <button data-x="msg" data-id="${esc(view)}">Написать</button>${admin?` <button data-x="ban" data-id="${esc(view)}">${banned.includes(view)?'Разбанить':'Забанить'}</button>`:''}`}</div>
+<div class="box"><b>Стена</b><form data-f="nwall" class="row"><input name="t" data-k="wall" maxlength="300" placeholder="Написать на стене"><button>OK</button></form>${wall.map(w=>`${who(w.uid)}<p class="com">${pix(String(w.text))}</p>${w.uid==me||isMe||admin?`<button data-x="delwall" data-id="${w.id}" aria-label="Удалить">✕</button>`:''}`).join('')}</div>${posts.filter(p=>p.uid==view).map(postHtml).join('')}`}
 function open_(id){offM?.();peer=users.find(x=>x.id==id);list=[];if(peer)offM=onSnapshot(query(collection(db,'chats',cid(),'messages'),orderBy('at'),limitToLast(100)),q=>{list=q.docs.map(d=>d.data());if(tab=='chat')draw()},fail);draw()}
 function send(text){if(!peer)return;if(text.length>900000){note='Файл слишком большой';draw();return}addDoc(collection(db,'chats',cid(),'messages'),{from:me,text,at:serverTimestamp()}).catch(fail)}
 const oldStk=stk;
-window.stk=t=>t.startsWith('#img:data:image/')?`<img class="big" alt="стикер" src="${esc(t.slice(5))}">`:t.startsWith('#au:')&&!t.startsWith('#au:data:audio')&&!t.startsWith('#au:data:video')?'':oldStk(t);
+stk=t=>t.startsWith('#img:data:image/')?`<img class="big" alt="стикер" src="${esc(t.slice(5))}">`:t.startsWith('#au:')&&!t.startsWith('#au:data:audio')&&!t.startsWith('#au:data:video')?'':oldStk(t);
 const oldDraw=draw;
-window.draw=()=>{const inp=document.querySelector('[data-f=net] input'),val=inp?.value||'',foc=inp&&document.activeElement==inp;
+window.draw=()=>{const keep={},act=document.activeElement?.dataset?.k||(document.activeElement?.closest('[data-f=net]')?'net':null);document.querySelectorAll('[data-k]').forEach(i=>keep[i.dataset.k]=i.value);const n0=document.querySelector('[data-f=net] input');if(n0)keep.net=n0.value;
+const restore=()=>{for(const k in keep){const i=k=='net'?document.querySelector('[data-f=net] input'):document.querySelector(`[data-k="${k}"]`);if(i&&(k!='bio'||act=='bio')){i.value=keep[k];if(act==k)i.focus()}}};
 oldDraw();
-if(!me){nav.innerHTML='';m.innerHTML=`<form data-f="login" class="box"><b>Вход и регистрация</b><p><input name="nick" placeholder="Ник (только для нового аккаунта)" maxlength="20" style="width:100%"></p><p><input name="email" type="email" placeholder="Почта" required style="width:100%"></p><p><input name="pass" type="password" placeholder="Пароль (от 6 знаков)" required minlength="6" style="width:100%"></p><button name="go" value="in">Войти</button> <button name="go" value="new">Создать аккаунт</button><p role="alert">${esc(note)}</p></form>`;return}
+if(!me){nav.innerHTML='';m.innerHTML=`<form data-f="login" class="box"><b>Вход и регистрация</b><p><input name="nick" placeholder="Ник (для нового аккаунта)" maxlength="20" style="width:100%"></p><p><input name="user" placeholder="Юзернейм (для нового аккаунта)" maxlength="20" style="width:100%"></p><p><input name="email" type="email" placeholder="Почта" required style="width:100%"></p><p><input name="pass" type="password" placeholder="Пароль (от 6 знаков)" required minlength="6" style="width:100%"></p><button name="go" value="in">Войти</button> <button name="go" value="new">Создать аккаунт</button><p role="alert">${esc(note)}</p></form>`;return}
+if(loaded&&!U(me).user){nav.innerHTML='';m.innerHTML=`<form data-f="claim" class="box"><b>Выберите юзернейм</b><p><input name="user" data-k="claim" required maxlength="20"></p><button>Сохранить</button> <button type="button" data-out="1">Выйти</button><p role="alert">${esc(note)}</p></form>`;restore();return}
+if(banned.includes(me)){nav.innerHTML='';m.innerHTML='<div class="box">Ваш аккаунт заблокирован.<p><button data-out="1">Выйти</button></p></div>';return}
+if(tab=='feed'||tab=='profile'){m.innerHTML=screen()+`<p role="alert">${esc(note)}</p>`;restore();return}
+if(tab=='friends'&&gr<0){m.querySelector('.box')?.remove();m.insertAdjacentHTML('afterbegin',screen()+`<p role="alert">${esc(note)}</p>`);restore();return}
+if(tab=='set'){document.querySelector('label[for=user]')?.parentElement.remove();document.getElementById('user')?.remove()}
 if(tab!='chat')return;
 const av=n=>`<span class="ava letter">${esc([...n][0]||'?')}</span>`;
-m.innerHTML=(peer?`<div class="box"><div class="row"><button data-peer="" aria-label="Назад">‹</button>${av(peer.nick)}<b>${esc(peer.nick)}</b></div><div class="msgs">${list.map(x=>`<div class="bub ${x.from==me?'me':''}">${stk(String(x.text))}</div>`).join('')}</div>${stick()}${bar()}<form data-f="net" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off"><button type="button" data-rec="1" aria-label="Голосовое">🎤</button><button aria-label="Отправить">➤</button></form></div>`:`<div class="box"><b>Сообщения</b>${users.filter(u=>u.id!=me).map(u=>`<button class="dm" data-peer="${esc(u.id)}">${av(u.nick)}<b>${esc(u.nick)}</b></button>`).join('')||'<p>Пока никого. Пусть друг зарегистрируется.</p>'}</div>`)+`<p role="alert">${esc(note)}</p>`+(picker?sheet():'');
-const now=document.querySelector('[data-f=net] input');if(now){now.value=val;if(foc)now.focus()}};
+m.innerHTML=(peer?`<div class="box"><div class="row"><button data-peer="" aria-label="Назад">‹</button>${av(peer.nick)}<b>${esc(peer.nick)}</b></div><div class="msgs">${list.map(x=>`<div class="bub ${x.from==me?'me':''}">${stk(String(x.text))}</div>`).join('')}</div>${stick()}${bar()}<form data-f="net" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off"><button type="button" data-rec="1" aria-label="Голосовое">🎤</button><button aria-label="Отправить">➤</button></form></div>`:`<div class="box"><b>Сообщения</b>${users.filter(u=>u.id!=me&&((U(me).friends||[]).includes(u.id)||(u.friends||[]).includes(me))).map(u=>`<button class="dm" data-peer="${esc(u.id)}">${av(u.nick)}<b>${esc(u.nick)}</b></button>`).join('')||'<p>Добавьте друга по юзернейму во вкладке «Друзья».</p>'}</div>`)+`<p role="alert">${esc(note)}</p>`+(picker?sheet():'');
+restore()};
 const oldClick=document.onclick;
-document.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.peer!==undefined){open_(b.dataset.peer);return}
+document.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t=='profile'&&view!=me){view=me;watchWall()}
+if(b&&b.dataset.x){e.preventDefault();beep();const x=b.dataset.x,id=b.dataset.id;
+if(x=='open'){view=id;tab='profile';note='';watchWall();draw()}
+if(x=='msg'){tab='chat';open_(id)}
+if(x=='friend')updateDoc(doc(db,'users',me),{friends:(U(me).friends||[]).includes(id)?arrayRemove(id):arrayUnion(id)}).catch(fail);
+if(x=='like')updateDoc(doc(db,'posts',id),{likes:(posts.find(p=>p.id==id).likes||[]).includes(me)?arrayRemove(me):arrayUnion(me)}).catch(fail);
+if(x=='delpost'||x=='delwall'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';return}deleteDoc(x=='delpost'?doc(db,'posts',id):doc(db,'users',view,'wall',id)).catch(fail)}
+if(x=='ban')(banned.includes(id)?deleteDoc(doc(db,'banned',id)):setDoc(doc(db,'banned',id),{at:serverTimestamp()})).catch(fail);return}
+if(b&&b.dataset.peer!==undefined){open_(b.dataset.peer);return}
 if(b&&b.dataset.st&&tab=='chat'){picker=false;send('#img:'+s.stickers[b.dataset.st]);draw();return}
 if(b&&b.dataset.out){signOut(au);return}oldClick(e)};
 const oldSub=document.onsubmit;
-document.onsubmit=async e=>{const f=e.target,k=f.dataset.f;if(k!='login'&&k!='net')return oldSub(e);e.preventDefault();
+document.onsubmit=async e=>{const f=e.target,k=f.dataset.f;if(!['login','net','claim','npost','ncom','nwall','nfind'].includes(k))return oldSub(e);e.preventDefault();
+if(k=='claim'){claim(s.name||'Новичок',f.user.value.trim()).catch(fail);return}
+if(k!='login'&&k!='net'){const t=f.t.value.trim();if(!t)return;f.t.value='';
+if(k=='nfind'){found=t.replace('@','').toLowerCase();draw()}
+if(k=='npost')newPost(t,'');
+if(k=='ncom')updateDoc(doc(db,'posts',f.dataset.id),{comments:arrayUnion({uid:me,text:t,n:Date.now()})}).catch(fail);
+if(k=='nwall')addDoc(collection(db,'users',view,'wall'),{uid:me,text:t,at:serverTimestamp()}).catch(fail);return}
 if(k=='net'){const t=f.t.value.trim();if(t){f.t.value='';send(t)}return}
 const email=f.email.value.trim(),pass=f.pass.value,nick=f.nick.value.trim();
-try{if(e.submitter?.value=='new'){if(!nick){note='Введите ник';draw();return}const c=await createUserWithEmailAndPassword(au,email,pass);await setDoc(doc(db,'users',c.user.uid),{nick})}else await signInWithEmailAndPassword(au,email,pass)}catch(x){fail(x)}};
+try{if(e.submitter?.value=='new'){if(!nick){note='Введите ник';draw();return}const c=await createUserWithEmailAndPassword(au,email,pass);await claim(nick,f.user.value.trim())}else await signInWithEmailAndPassword(au,email,pass)}catch(x){fail(x)}};
+const newPost=(text,img)=>addDoc(collection(db,'posts'),{uid:me,text,img,likes:[],comments:[],at:serverTimestamp()}).catch(fail);
+const oldChange=document.onchange;
+document.onchange=e=>{const el=e.target,f=el.files?.[0];
+if(el.id=='nbio'){updateDoc(doc(db,'users',me),{bio:el.value}).catch(fail);return}
+if(el.id=='nava'){if(f)shrink(f,256,ava=>updateDoc(doc(db,'users',me),{ava}).catch(fail));return}
+if(el.id=='nphoto'){if(f)shrink(f,640,u=>{const i=document.querySelector('[data-k=post]');newPost(i?.value.trim()||'',u);if(i)i.value=''});return}
+oldChange(e)};
 const oldVoice=sendVoice;
 window.sendVoice=blob=>{if(tab!='chat')return oldVoice(blob);const r=new FileReader();r.onload=()=>send('#au:'+r.result);r.readAsDataURL(blob)};
 draw();

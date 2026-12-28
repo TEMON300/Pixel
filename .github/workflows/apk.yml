@@ -24,16 +24,6 @@ jobs:
           echo "{\"appId\":\"com.pixel.social\",\"appName\":\"Пиксель\",\"webDir\":\"www\",\"server\":{\"url\":\"$URL\"}}" > capacitor.config.json
           npx cap add android
           sed -i 's#</manifest>#<uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/></manifest>#' android/app/src/main/AndroidManifest.xml
-      - name: icon
-        run: |
-          R=android/app/src/main/res
-          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
-            IFS=: read n s f <<< "$d"
-            convert icon.png -resize ${s}x${s} $R/mipmap-$n/ic_launcher.png
-            cp $R/mipmap-$n/ic_launcher.png $R/mipmap-$n/ic_launcher_round.png
-            convert icon.png -resize $((f*8/10))x$((f*8/10)) -background black -gravity center -extent ${f}x${f} $R/mipmap-$n/ic_launcher_foreground.png
-          done
-          sed -i 's/#FFFFFF/#000000/I' $R/values/ic_launcher_background.xml
       - name: Build APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4

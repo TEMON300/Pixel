@@ -135,6 +135,9 @@ body[data-look=tf] .post .head{border-bottom:5px solid #5885a2}body[data-look=tf
 body[data-look=uk] .box.toast{animation-timing-function:steps(12)}body[data-look=mc] .box.toast{animation-timing-function:steps(8)}
 @media(prefers-reduced-motion:reduce){.box.toast{animation:none}}
 [hidden]{display:none!important}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+.meta{display:block;text-align:right;font-size:11px;opacity:.75;margin-top:2px}.rx{font-size:16px;margin-right:4px}.quote{border-left:3px solid;padding-left:8px;font-size:.85em;opacity:.85;margin-bottom:4px}.menu{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px 0}.bub audio{width:220px;max-width:100%}
+.cm{margin:6px 0;align-items:flex-start}.cm .ava{width:34px;height:34px}.cm .nick{border:0;background:none;box-shadow:none;padding:0;min-height:0;font-weight:700;color:inherit}
 </style></head><body>
 <header><b aria-label="Пиксель"><i>П</i><i>и</i><i>к</i><i>с</i><i>е</i><i>л</i><i>ь</i></b><nav id="nav"></nav></header><main id="m"></main><button id="boom" type="button">Хаос!</button>
 <script>
@@ -207,7 +210,7 @@ boom.onclick=()=>{s.boom=1;save();check();document.body.classList.add('shake');s
 </script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,deleteDoc,getDoc,writeBatch,arrayUnion,arrayRemove,onSnapshot,query,orderBy,limitToLast,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import {getFirestore,collection,doc,setDoc,addDoc,updateDoc,where,deleteField,deleteDoc,getDoc,writeBatch,arrayUnion,arrayRemove,onSnapshot,query,orderBy,limitToLast,limit,serverTimestamp} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 const app=initializeApp({apiKey:"AIzaSyAoWuPloI-lVSDHR3t5U7SSsZXsh9sCsVA",authDomain:"pixel-messenger-17eb5.firebaseapp.com",projectId:"pixel-messenger-17eb5",appId:"1:745050074126:web:26d8840e5f05f7c4ac605f"});
 const au=getAuth(app),db=getFirestore(app);
 let me=null,users=[],peer=null,list=[],offU,offM,note='',nickNew='',posts=[],wall=[],view=null,admin=false,banned=[],found='',offs=[],offW,loaded=false;
@@ -217,39 +220,57 @@ const U=id=>users.find(x=>x.id==id)||{id,nick:'?',user:''};
 const pic=u=>`<img class="ava" alt="" src="${String(u.ava||'').startsWith('data:image/')?esc(u.ava):face}">`;
 const who=id=>{const u=U(id);return `<button class="dm" data-x="open" data-id="${esc(id)}">${pic(u)}<span><b>${esc(u.nick)}</b><br>@${esc(u.user||'')}</span></button>`};
 const redraw=()=>draw();
-function watchWall(){offW?.();wall=[];if(view)offW=onSnapshot(query(collection(db,'users',view,'wall'),orderBy('at','desc'),limit(50)),q=>{wall=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail)}
+function watchWall(){offW?.();wall=[];if(view)offW=onSnapshot(query(collection(db,'users',view,'wall'),orderBy('at','desc'),limitToLast(50)),q=>{wall=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail)}
 onAuthStateChanged(au,u=>{offs.forEach(f=>f());offs=[];offM?.();offW?.();me=u?u.uid:null;view=me;peer=null;users=[];posts=[];admin=false;loaded=false;s.in=!!u;note='';
-if(u){offs.push(onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));loaded=true;const x=U(me);if(x.user){s.name=x.nick;s.ava=x.ava||'';s.user=x.user;admin=x.user.toLowerCase()=='nyvixie';save()}redraw()},fail),
+if(u){conv=null;groups=[];offs.push(onSnapshot(query(collection(db,'groups'),where('members','array-contains',me)),q=>{groups=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail));offs.push(onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));loaded=true;const x=U(me);if(x.user){s.name=x.nick;s.ava=x.ava||'';s.user=x.user;admin=x.user.toLowerCase()=='nyvixie';save()}redraw()},fail),
 onSnapshot(query(collection(db,'posts'),orderBy('at','desc'),limit(30)),q=>{posts=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail),
 onSnapshot(collection(db,'banned'),q=>{banned=q.docs.map(d=>d.id);redraw()},fail));watchWall()}
 save();draw()});
 async function claim(nick,user){if(!/^[A-Za-z0-9_]{3,20}$/.test(user))throw{code:'юзернейм: 3–20 латинских букв, цифр или _'};const key=user.toLowerCase();if((await getDoc(doc(db,'usernames',key))).exists())throw{code:'этот юзернейм занят'};const b=writeBatch(db);b.set(doc(db,'usernames',key),{uid:me||au.currentUser.uid});b.set(doc(db,'users',au.currentUser.uid),{nick,user},{merge:true});await b.commit()}
-const postHtml=p=>`<div class="box post">${who(p.uid)}<p>${pix(String(p.text||''))}</p>${String(p.img||'').startsWith('data:image/')?`<img class="media" alt="фото" src="${esc(p.img)}">`:''}<button data-x="like" data-id="${p.id}">♥ ${(p.likes||[]).length}</button>${p.uid==me||admin?` <button data-x="delpost" data-id="${p.id}">Удалить</button>`:''}${(p.comments||[]).map(c=>`<p class="com"><b>${esc(U(c.uid).nick)}:</b> ${pix(String(c.text))}</p>`).join('')}<form data-f="ncom" data-id="${p.id}" class="row"><input name="t" data-k="c${p.id}" placeholder="Комментарий" maxlength="300"><button>OK</button></form></div>`;
+const postHtml=p=>`<div class="box post">${who(p.uid)}<p>${pix(String(p.text||''))}</p>${String(p.img||'').startsWith('data:image/')?`<img class="media" alt="фото" src="${esc(p.img)}">`:''}<button data-x="like" data-id="${p.id}">♥ ${(p.likes||[]).length}</button>${p.uid==me||admin?` <button data-x="delpost" data-id="${p.id}">Удалить</button>`:''}${(p.comments||[]).map(c=>`<div class="com row cm">${pic(U(c.uid))}<span class="grow"><button type="button" class="nick" data-x="open" data-id="${esc(c.uid)}">${esc(U(c.uid).nick)}</button><br>${pix(String(c.text))}</span></div>`).join('')}<form data-f="ncom" data-id="${p.id}" class="row"><input name="t" data-k="c${p.id}" placeholder="Комментарий" maxlength="300"><button>OK</button></form></div>`;
 const composer=`<div class="box"><form data-f="npost" class="row"><input name="t" data-k="post" placeholder="Что нового?" maxlength="1000"><button>Отправить</button></form><p><label class="file">Фото к посту<input type="file" accept="image/*" id="nphoto" hidden></label></p></div>`;
 function screen(){const mine=U(me),friends=mine.friends||[];
 if(tab=='feed')return composer+(posts.map(postHtml).join('')||'<div class="box">Постов пока нет.</div>');
 if(tab=='friends'){const f=users.find(x=>x.user&&x.user.toLowerCase()==found);const ids=[...new Set([...friends,...users.filter(x=>(x.friends||[]).includes(me)).map(x=>x.id)])];
 return `<div class="box"><b>Найти по юзернейму</b><form data-f="nfind" class="row"><input name="t" data-k="find" placeholder="@юзернейм"><button>Найти</button></form>${found?(f?who(f.id):'<p>Никого не нашлось.</p>'):''}</div><div class="box"><b>Друзья</b>${ids.map(who).join('')||'<p>Пока никого.</p>'}</div>`}
 const u=U(view),isMe=view==me;
-return `<div class="box">${pic(u)} <b>${esc(u.nick)}</b><p>@${esc(u.user||'')}${u.user?.toLowerCase()=='nyvixie'?' · админ':''}</p>${isMe?`<label class="file">Сменить аватар<input type="file" accept="image/*" id="nava" hidden></label><p><textarea id="nbio" data-k="bio" maxlength="200" placeholder="О себе">${esc(u.bio||'')}</textarea></p><button data-out="1">Выйти</button>`:`<p>${esc(u.bio||'')}</p><button data-x="friend" data-id="${esc(view)}">${friends.includes(view)?'Убрать из друзей':'Добавить в друзья'}</button> <button data-x="msg" data-id="${esc(view)}">Написать</button>${admin?` <button data-x="ban" data-id="${esc(view)}">${banned.includes(view)?'Разбанить':'Забанить'}</button>`:''}`}</div>
+return `<div class="box">${pic(u)} <b>${esc(u.nick)}</b><p>@${esc(u.user||'')}${u.user?.toLowerCase()=='nyvixie'?' · админ':''}</p>${isMe?`<label class="file">Сменить аватар<input type="file" accept="image/*" id="nava" hidden></label><form data-f="nnick" class="row"><input name="t" data-k="nick" maxlength="20" placeholder="Новый ник"><button>Сменить ник</button></form><p><textarea id="nbio" data-k="bio" maxlength="200" placeholder="О себе">${esc(u.bio||'')}</textarea></p><button data-out="1">Выйти</button>`:`<p>${esc(u.bio||'')}</p><button data-x="friend" data-id="${esc(view)}">${friends.includes(view)?'Убрать из друзей':'Добавить в друзья'}</button> <button data-x="msg" data-id="${esc(view)}">Написать</button>${admin?` <button data-x="ban" data-id="${esc(view)}">${banned.includes(view)?'Разбанить':'Забанить'}</button>`:''}`}</div>
 <div class="box"><b>Стена</b><form data-f="nwall" class="row"><input name="t" data-k="wall" maxlength="300" placeholder="Написать на стене"><button>OK</button></form>${wall.map(w=>`${who(w.uid)}<p class="com">${pix(String(w.text))}</p>${w.uid==me||isMe||admin?`<button data-x="delwall" data-id="${w.id}" aria-label="Удалить">✕</button>`:''}`).join('')}</div>${posts.filter(p=>p.uid==view).map(postHtml).join('')}`}
-function open_(id){offM?.();peer=users.find(x=>x.id==id);list=[];if(peer)offM=onSnapshot(query(collection(db,'chats',cid(),'messages'),orderBy('at'),limitToLast(100)),q=>{list=q.docs.map(d=>d.data());if(tab=='chat')draw()},fail);draw()}
-function send(text){if(!peer)return;if(text.length>900000){note='Файл слишком большой';draw();return}addDoc(collection(db,'chats',cid(),'messages'),{from:me,text,at:serverTimestamp()}).catch(fail)}
+let conv=null,groups=[],menu=null,replyTo=null,editing=null,sec=0,cancel=false,gset=false;
+const REACT=['❤️','👍','👎','😂','😭','😮','😡','🔥','🎉','💀','🤡','👀','💯','🙏'];
+const preview=t=>t.startsWith('#au:')?'🎤 Голосовое':t.startsWith('#img:')?'Стикер':t.slice(0,60);
+const msgRef=id=>doc(db,...conv.path,'messages',id);
+function listen(c){offM?.();conv=c;list=[];menu=replyTo=editing=null;gset=false;note='';tab='chat';offM=onSnapshot(query(collection(db,...c.path,'messages'),orderBy('at'),limitToLast(100)),{includeMetadataChanges:true},q=>{list=q.docs.map(d=>({id:d.id,wait:d.metadata.hasPendingWrites,...d.data({serverTimestamps:'estimate'})}));if(tab=='chat')draw()},fail);draw()}
+const open_=id=>listen({path:['chats',[me,id].sort().join('_')],uid:id});
+const openG=id=>listen({path:['groups',id],gid:id});
+function send(text,path=conv?.path){if(!path)return;if(text.length>900000){note='Файл слишком большой';draw();return}const d={from:me,text,at:serverTimestamp()};if(replyTo){d.reply=replyTo;replyTo=null}addDoc(collection(db,...path,'messages'),d).catch(fail);draw()}
+rec=async function(){if(mr&&mr.state=='recording'){mr.stop();return}if(!conv)return;const path=conv.path;try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[],type=['audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));const r=mr=new MediaRecorder(st,{mimeType:type,audioBitsPerSecond:32000});cancel=false;sec=0;const tick=setInterval(()=>{if(++sec>=60)r.stop();else{const b=document.querySelector('[data-rec]');if(b)b.textContent='⏹ '+sec+'с'}},1000);r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>{clearInterval(tick);st.getTracks().forEach(t=>t.stop());if(cancel){draw();return}const f=new FileReader();f.onload=()=>send('#au:'+f.result,path);f.readAsDataURL(new Blob(parts,{type:r.mimeType}))};r.start();draw()}catch(e){note='Нет доступа к микрофону. Разрешите его в настройках телефона.';draw()}};
+function chatScreen(){const av=n=>`<span class="ava letter">${esc([...n][0]||'?')}</span>`,mine=U(me);
+if(!conv){const ids=[...new Set([...(mine.friends||[]),...users.filter(x=>(x.friends||[]).includes(me)).map(x=>x.id)])];
+return `<div class="box"><b>Личные</b>${ids.map(i=>`<button class="dm" data-peer="${esc(i)}">${pic(U(i))}<b>${esc(U(i).nick)}</b></button>`).join('')||'<p>Добавьте друга во вкладке «Друзья».</p>'}</div><div class="box"><b>Группы</b>${groups.map(g=>`<button class="dm" data-group="${g.id}">${av(String(g.name))}<span><b>${esc(g.name)}</b><br>участников: ${g.members.length}</span></button>`).join('')}<form data-f="ngroup" class="row"><input name="t" data-k="group" maxlength="30" placeholder="Название группы"><button>Создать</button></form></div>`}
+const g=conv.gid&&groups.find(x=>x.id==conv.gid);if(conv.gid&&!g)return '<div class="box"><button data-peer="">‹ Назад</button><p>Группа загружается или удалена.</p></div>';
+const u=!g&&U(conv.uid),head=`<div class="row"><button data-peer="" aria-label="Назад">‹</button>${g?av(String(g.name)):pic(u)}<b class="grow">${esc(g?g.name:u.nick)}</b>${g?'<button data-g="set">⚙</button>':''}</div>`;
+if(g&&gset){const own=g.owner==me;return `<div class="box">${head}<p><b>Участники</b></p>${g.members.map(who).join('')}${own?(mine.friends||[]).map(f=>`<div class="row line">${pic(U(f))}<span class="grow">${esc(U(f).nick)}</span><button data-g="mem" data-id="${esc(f)}">${g.members.includes(f)?'Убрать':'Добавить'}</button></div>`).join('')+'<p><button data-g="del">Удалить группу</button></p>':'<p><button data-g="leave">Выйти из группы</button></p>'}</div>`}
+if(document.visibilityState=='visible')list.filter(x=>x.from!=me&&!x.read).forEach(x=>{x.read=true;updateDoc(msgRef(x.id),{read:true}).catch(()=>{})});
+const bubble=x=>{const t=String(x.text),own=x.from==me,count={};Object.values(x.react||{}).forEach(e=>count[e]=(count[e]||0)+1);
+return `<div class="bub ${own?'me':''}" data-msg="${x.id}">${g&&!own?`<b>${esc(U(x.from).nick)}</b><br>`:''}${x.reply?`<div class="quote"><b>${esc(x.reply.name)}</b><br>${esc(x.reply.text)}</div>`:''}${stk(t)}<small class="meta">${Object.entries(count).map(([e,n])=>`<span class="rx">${esc(e)}${n>1?n:''}</span>`).join('')} ${x.edited?'изм. ':''}${x.at?.toDate?x.at.toDate().toTimeString().slice(0,5):''} ${own?(x.wait?'🕓':x.read?'✓✓':'✓'):''}</small></div>${menu==x.id?`<div class="menu">${REACT.map(e=>`<button type="button" data-r="${e}">${e}</button>`).join('')}<button type="button" data-a="reply">Ответить</button>${own&&!t.startsWith('#')?'<button type="button" data-a="edit">Изменить</button>':''}${own?'<button type="button" data-a="del">Удалить</button>':''}</div>`:''}`};
+const on=mr&&mr.state=='recording';
+return `<div class="box">${head}<div class="msgs">${list.map(bubble).join('')}</div>${stick()}${bar()}${replyTo||editing?`<div class="row quote"><span class="grow">${editing?'Изменение сообщения':esc(replyTo.name+': '+replyTo.text)}</span><button data-a="stop">✕</button></div>`:''}<form data-f="net" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off">${on?'<button type="button" data-a="cancel">🗑</button>':''}<button type="button" data-rec="1" aria-label="Голосовое">${on?'⏹ '+sec+'с':'🎤'}</button><button aria-label="Отправить">➤</button></form></div>`}
 const oldStk=stk;
 stk=t=>t.startsWith('#img:data:image/')?`<img class="big" alt="стикер" src="${esc(t.slice(5))}">`:t.startsWith('#au:')&&!t.startsWith('#au:data:audio')&&!t.startsWith('#au:data:video')?'':oldStk(t);
 const oldDraw=draw;
 window.draw=()=>{const keep={},act=document.activeElement?.dataset?.k||(document.activeElement?.closest('[data-f=net]')?'net':null);document.querySelectorAll('[data-k]').forEach(i=>keep[i.dataset.k]=i.value);const n0=document.querySelector('[data-f=net] input');if(n0)keep.net=n0.value;
-const restore=()=>{for(const k in keep){const i=k=='net'?document.querySelector('[data-f=net] input'):document.querySelector(`[data-k="${k}"]`);if(i&&(k!='bio'||act=='bio')){i.value=keep[k];if(act==k)i.focus()}}};
+const playing=[...document.querySelectorAll('.bub[data-msg] audio')].filter(a=>!a.paused);
+const restore=()=>{playing.forEach(a=>{const n=document.querySelector(`[data-msg="${a.closest('[data-msg]').dataset.msg}"] audio`);if(n&&n!=a){n.replaceWith(a);a.play()}});for(const k in keep){const i=k=='net'?document.querySelector('[data-f=net] input'):document.querySelector(`[data-k="${k}"]`);if(i&&(k!='bio'||act=='bio')){i.value=keep[k];if(act==k)i.focus()}}};
 oldDraw();
 if(!me){nav.innerHTML='';m.innerHTML=`<form data-f="login" class="box"><b>Вход и регистрация</b><p><input name="nick" placeholder="Ник (для нового аккаунта)" maxlength="20" style="width:100%"></p><p><input name="user" placeholder="Юзернейм (для нового аккаунта)" maxlength="20" style="width:100%"></p><p><input name="email" type="email" placeholder="Почта" required style="width:100%"></p><p><input name="pass" type="password" placeholder="Пароль (от 6 знаков)" required minlength="6" style="width:100%"></p><button name="go" value="in">Войти</button> <button name="go" value="new">Создать аккаунт</button><p role="alert">${esc(note)}</p></form>`;return}
 if(loaded&&!U(me).user){nav.innerHTML='';m.innerHTML=`<form data-f="claim" class="box"><b>Выберите юзернейм</b><p><input name="user" data-k="claim" required maxlength="20"></p><button>Сохранить</button> <button type="button" data-out="1">Выйти</button><p role="alert">${esc(note)}</p></form>`;restore();return}
 if(banned.includes(me)){nav.innerHTML='';m.innerHTML='<div class="box">Ваш аккаунт заблокирован.<p><button data-out="1">Выйти</button></p></div>';return}
 if(tab=='feed'||tab=='profile'){m.innerHTML=screen()+`<p role="alert">${esc(note)}</p>`;restore();return}
-if(tab=='friends'&&gr<0){m.querySelector('.box')?.remove();m.insertAdjacentHTML('afterbegin',screen()+`<p role="alert">${esc(note)}</p>`);restore();return}
+if(tab=='friends'){m.innerHTML=screen()+`<p role="alert">${esc(note)}</p>`;restore();return}
 if(tab=='set'){document.querySelector('label[for=user]')?.parentElement.remove();document.getElementById('user')?.remove()}
 if(tab!='chat')return;
-const av=n=>`<span class="ava letter">${esc([...n][0]||'?')}</span>`;
-m.innerHTML=(peer?`<div class="box"><div class="row"><button data-peer="" aria-label="Назад">‹</button>${av(peer.nick)}<b>${esc(peer.nick)}</b></div><div class="msgs">${list.map(x=>`<div class="bub ${x.from==me?'me':''}">${stk(String(x.text))}</div>`).join('')}</div>${stick()}${bar()}<form data-f="net" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off"><button type="button" data-rec="1" aria-label="Голосовое">🎤</button><button aria-label="Отправить">➤</button></form></div>`:`<div class="box"><b>Сообщения</b>${users.filter(u=>u.id!=me&&((U(me).friends||[]).includes(u.id)||(u.friends||[]).includes(me))).map(u=>`<button class="dm" data-peer="${esc(u.id)}">${av(u.nick)}<b>${esc(u.nick)}</b></button>`).join('')||'<p>Добавьте друга по юзернейму во вкладке «Друзья».</p>'}</div>`)+`<p role="alert">${esc(note)}</p>`+(picker?sheet():'');
+m.innerHTML=chatScreen()+`<p role="alert">${esc(note)}</p>`+(picker?sheet():'');
 restore()};
 const oldClick=document.onclick;
 document.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t=='profile'&&view!=me){view=me;watchWall()}
@@ -260,18 +281,34 @@ if(x=='friend')updateDoc(doc(db,'users',me),{friends:(U(me).friends||[]).include
 if(x=='like')updateDoc(doc(db,'posts',id),{likes:(posts.find(p=>p.id==id).likes||[]).includes(me)?arrayRemove(me):arrayUnion(me)}).catch(fail);
 if(x=='delpost'||x=='delwall'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';return}deleteDoc(x=='delpost'?doc(db,'posts',id):doc(db,'users',view,'wall',id)).catch(fail)}
 if(x=='ban')(banned.includes(id)?deleteDoc(doc(db,'banned',id)):setDoc(doc(db,'banned',id),{at:serverTimestamp()})).catch(fail);return}
-if(b&&b.dataset.peer!==undefined){open_(b.dataset.peer);return}
+const bub=e.target.closest('.bub[data-msg]');if(bub&&!b&&!e.target.closest('audio')){menu=menu==bub.dataset.msg?null:bub.dataset.msg;draw();return}
+if(b&&b.dataset.peer!==undefined){if(b.dataset.peer)open_(b.dataset.peer);else{offM?.();conv=null;draw()}return}
+if(b&&b.dataset.group){openG(b.dataset.group);return}
+if(b&&b.dataset.r){const x=list.find(v=>v.id==menu);if(x)updateDoc(msgRef(x.id),{['react.'+me]:x.react?.[me]==b.dataset.r?deleteField():b.dataset.r}).catch(fail);menu=null;draw();return}
+if(b&&b.dataset.a){const a=b.dataset.a,x=list.find(v=>v.id==menu);
+if(a=='cancel'){cancel=true;mr.stop();return}
+if(a=='stop'){replyTo=editing=null}
+if(a=='reply'&&x){editing=null;replyTo={name:U(x.from).nick,text:preview(String(x.text))}}
+if(a=='edit'&&x){replyTo=null;editing=x.id}
+if(a=='del'&&x){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';return}deleteDoc(msgRef(x.id)).catch(fail)}
+menu=null;draw();const i=document.querySelector('[data-f=net] input');if(i&&a=='edit'&&x){i.value=x.text;i.focus()}if(i&&a=='stop')i.value='';return}
+if(b&&b.dataset.g){const g=groups.find(v=>v.id==conv.gid),ref=doc(db,'groups',g.id),a=b.dataset.g,id=b.dataset.id;
+if(a=='set'){gset=!gset;draw()}
+if(a=='mem')updateDoc(ref,{members:g.members.includes(id)?arrayRemove(id):arrayUnion(id)}).catch(fail);
+if(a=='del'||a=='leave'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';return}offM?.();conv=null;(a=='del'?deleteDoc(ref):updateDoc(ref,{members:arrayRemove(me)})).catch(fail);draw()}return}
 if(b&&b.dataset.st&&tab=='chat'){picker=false;send('#img:'+s.stickers[b.dataset.st]);draw();return}
 if(b&&b.dataset.out){signOut(au);return}oldClick(e)};
 const oldSub=document.onsubmit;
-document.onsubmit=async e=>{const f=e.target,k=f.dataset.f;if(!['login','net','claim','npost','ncom','nwall','nfind'].includes(k))return oldSub(e);e.preventDefault();
+document.onsubmit=async e=>{const f=e.target,k=f.dataset.f;if(!['login','net','ngroup','nnick','claim','npost','ncom','nwall','nfind'].includes(k))return oldSub(e);e.preventDefault();
 if(k=='claim'){claim(s.name||'Новичок',f.user.value.trim()).catch(fail);return}
 if(k!='login'&&k!='net'){const t=f.t.value.trim();if(!t)return;f.t.value='';
 if(k=='nfind'){found=t.replace('@','').toLowerCase();draw()}
 if(k=='npost')newPost(t,'');
 if(k=='ncom')updateDoc(doc(db,'posts',f.dataset.id),{comments:arrayUnion({uid:me,text:t,n:Date.now()})}).catch(fail);
 if(k=='nwall')addDoc(collection(db,'users',view,'wall'),{uid:me,text:t,at:serverTimestamp()}).catch(fail);return}
-if(k=='net'){const t=f.t.value.trim();if(t){f.t.value='';send(t)}return}
+if(k=='net'){const t=f.t.value.trim();if(!t)return;f.t.value='';if(editing){updateDoc(msgRef(editing),{text:t,edited:true}).catch(fail);editing=null;draw()}else send(t);return}
+if(k=='ngroup'){const t=f.t.value.trim();if(t){f.t.value='';addDoc(collection(db,'groups'),{name:t,owner:me,members:[me]}).then(r=>{gset=true;openG(r.id);gset=true;draw()}).catch(fail)}return}
+if(k=='nnick'){const t=f.t.value.trim();if(t)updateDoc(doc(db,'users',me),{nick:t}).then(()=>{note='Ник изменён';draw()}).catch(fail);return}
 const email=f.email.value.trim(),pass=f.pass.value,nick=f.nick.value.trim();
 try{if(e.submitter?.value=='new'){if(!nick){note='Введите ник';draw();return}const c=await createUserWithEmailAndPassword(au,email,pass);await claim(nick,f.user.value.trim())}else await signInWithEmailAndPassword(au,email,pass)}catch(x){fail(x)}};
 const newPost=(text,img)=>addDoc(collection(db,'posts'),{uid:me,text,img,likes:[],comments:[],at:serverTimestamp()}).catch(fail);

@@ -2,8 +2,6 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" href="icon.png">
 <title>Пиксель — соцсеть</title>
 <meta name="claude:search" content="Яркий мультяшный прототип соцсети в духе старого ВК. Можно менять аватар, выкладывать фото и видео, ставить лайки, комментировать и писать в чат. Синяя шапка, квадратные рамки.">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -140,204 +138,11 @@ body[data-look=uk] .box.toast{animation-timing-function:steps(12)}body[data-look
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
 .meta{display:block;text-align:right;font-size:11px;opacity:.75;margin-top:2px}.rx{font-size:16px;margin-right:4px}.quote{border-left:3px solid;padding-left:8px;font-size:.85em;opacity:.85;margin-bottom:4px}.menu{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:6px 0}.bub audio{width:220px;max-width:100%}
 .cm{margin:6px 0;align-items:flex-start}.cm .ava{width:34px;height:34px}.cm .nick{border:0;background:none;box-shadow:none;padding:0;min-height:0;font-weight:700;color:inherit}
-
-/* Пиксель 2.0: общая динамика интерфейса для всех тем */
-:root{--accent:#ffcf33}
-button,.file,.box{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-button:hover,.file:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.box.post{position:relative;animation:post-in .28s ease both}
-@keyframes post-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-.post .actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.post .reacts{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.post .reacts button{min-height:34px;padding:3px 9px}
-.post .pinned{display:inline-block;font-size:12px;padding:3px 8px;margin-bottom:8px;border:1px solid var(--line);border-radius:20px}
-.post.is-pinned{outline:3px solid var(--blue);outline-offset:2px}
-.post .edit-area{width:100%;margin:6px 0}
-@media(prefers-reduced-motion:reduce){.box.post{animation:none}button,.file,.box{transition:none}}
-/* Бойцовский клуб: грязный киноплакат, чёрный/красный/бумажный */
-body[data-look=fc]{--bg:#151313;--card:#e7dfca;--ink:#171313;--line:#211b19;--blue:#b51e24;
- background:repeating-linear-gradient(0deg,#0000 0 3px,#0002 3px 4px),radial-gradient(ellipse at 50% 0,#51413a,#151313 70%) fixed;color:#eee}
-body[data-look=fc] header{background:#171313;border-bottom:5px solid #b51e24}
-body[data-look=fc] header b{font:30px 'Russo One',sans-serif;color:#eee;letter-spacing:2px;text-shadow:3px 3px #a20}
-body[data-look=fc] header i{font:inherit;background:transparent!important;color:inherit!important;border:0!important;box-shadow:none!important;animation:none!important;text-shadow:2px 2px #a20}
-body[data-look=fc] .box{background:#e7dfca;color:#171313;border:1px solid #b7aa91;border-radius:0;box-shadow:5px 5px 0 #700;transform:rotate(-.25deg)}
-body[data-look=fc] .box:nth-child(even){transform:rotate(.25deg)}
-body[data-look=fc] button,body[data-look=fc] .file{background:#b51e24;color:#fff;border:1px solid #640d12;border-radius:0;box-shadow:3px 3px 0 #090707;font-family:'Russo One',sans-serif}
-body[data-look=fc] input,body[data-look=fc] textarea{background:#f4eddb;color:#171313;border:2px solid #312522;border-radius:0}
-body[data-look=fc] .post .head{border-bottom:3px solid #b51e24}
-body[data-look=fc] .post .com{background:#d2c7af;border-radius:0}
-body[data-look=fc] .bub{background:#e7dfca;color:#171313;border-radius:0}
-body[data-look=fc] .bub.me{background:#b51e24;color:#fff}
-body[data-look=fc] nav{background:#171313}
-body[data-look=fc] nav button{background:#28201e;color:#eee}
-body[data-look=fc] nav button[aria-current]{background:#b51e24;color:#fff}
-body[data-look=fc] .pinned{background:#b51e24;color:#fff;border-color:#700}
-body[data-look=fc] .post.is-pinned{outline-color:#b51e24}
-body[data-look=fc] .ava{border-radius:0;filter:grayscale(.25) contrast(1.1)}
-body[data-look=fc] #boom{background:#e7dfca;color:#171313;border:2px solid #b51e24}
-
-/* PIXEL — two definitive visual identities */
-body[data-look=uk]{
- --bg:#090909;--card:#171515;--ink:#f5eeee;--line:#7e1717;--blue:#e21d2b;
- background:
-  radial-gradient(ellipse at 50% -10%,#9b101c66,transparent 55%),
-  repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 5px),
-  linear-gradient(145deg,#080808 0%,#1b0809 52%,#050505 100%) fixed;
- font-family:'Russo One',sans-serif;letter-spacing:.15px
-}
-body[data-look=uk] header{
- position:relative;isolation:isolate;overflow:hidden;
- background:linear-gradient(100deg,#050505 0%,#260609 48%,#080808 100%);
- border-bottom:3px solid #ed1c2e;
- box-shadow:0 7px 30px #e0001830
-}
-body[data-look=uk] header:after{
- content:'MANKIND IS DEAD  ·  BLOOD IS FUEL  ·  HELL IS FULL';
- display:block;margin-top:8px;padding:5px 8px;
- color:#f2b9b9;background:#7e1018;font:10px 'PT Mono',monospace;
- letter-spacing:2px;text-align:center
-}
-body[data-look=uk] header b{font:900 32px 'Russo One',sans-serif;letter-spacing:4px;color:#fff;text-shadow:3px 3px #8f0714,-1px -1px #e21d2b}
-body[data-look=uk] header i{background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;text-shadow:2px 2px #e21d2b!important;font-style:normal!important}
-body[data-look=uk] main{max-width:680px}
-body[data-look=uk] .box{
- background:linear-gradient(135deg,#21191a,#100e0e 70%);color:#f5eeee;
- border:1px solid #79212a;border-left:5px solid #e21d2b;border-radius:2px;
- box-shadow:0 0 0 1px #000,0 8px 24px #000b,4px 4px 0 #520b12;
- clip-path:polygon(0 0,98% 0,100% 5%,100% 100%,2% 100%,0 96%)
-}
-body[data-look=uk] button,body[data-look=uk] .file{
- background:linear-gradient(180deg,#391014,#19090b);color:#fff;
- border:1px solid #b61c2a;border-radius:2px;box-shadow:inset 0 1px #ffffff18,0 3px 0 #520b12;
- text-transform:uppercase;letter-spacing:.5px
-}
-body[data-look=uk] button:hover,body[data-look=uk] .file:hover{background:#a91523;box-shadow:0 0 16px #ed1c2e66}
-body[data-look=uk] button:active{transform:translateY(2px);box-shadow:none}
-body[data-look=uk] button[aria-current],body[data-look=uk] nav button[aria-current]{background:#e21d2b;color:#fff;border-color:#ff7b83}
-body[data-look=uk] nav{background:#080808;border-top:1px solid #7e1717}
-body[data-look=uk] nav button{background:#171111;color:#e8dada}
-body[data-look=uk] input,body[data-look=uk] textarea{background:#0b0909;color:#fff;border:1px solid #84202a;border-radius:2px}
-body[data-look=uk] input:focus,body[data-look=uk] textarea:focus{outline:2px solid #e21d2b;outline-offset:1px}
-body[data-look=uk] .ava{border:2px solid #d21d2a;border-radius:2px;filter:contrast(1.15) saturate(.75)}
-body[data-look=uk] .bub{background:#26191a;color:#fff;border:1px solid #66202a;border-radius:2px}
-body[data-look=uk] .bub.me{background:#8e101c;border-color:#ed1c2e}
-body[data-look=uk] .post .head{border-bottom:2px solid #e21d2b;padding-bottom:7px}
-body[data-look=uk] .post .com{background:#211617;border-left:3px solid #e21d2b;border-radius:0}
-body[data-look=uk] .post .pinned{background:#e21d2b;color:white;border:0;border-radius:0;font:11px 'PT Mono',monospace;letter-spacing:1px}
-body[data-look=uk] .post.is-pinned{outline:1px solid #ff3948;outline-offset:3px}
-body[data-look=uk] .sms button{min-width:42px}
-body[data-look=uk] #boom{background:#e21d2b;color:white;border:1px solid #ff6b76;box-shadow:0 0 20px #ed1c2e88}
-
-body[data-look=fc]{
- --bg:#171514;--card:#e8dfca;--ink:#191514;--line:#342925;--blue:#b51e24;
- background:
-  radial-gradient(ellipse at 50% 0,#5a473c66,transparent 55%),
-  repeating-linear-gradient(0deg,#0000 0 3px,#00000012 3px 4px),
-  linear-gradient(135deg,#171514,#29201c 55%,#0d0c0b) fixed;
- color:#f0e9dc;font-family:'PT Mono',monospace
-}
-body[data-look=fc] header{
- background:#11100f;border-bottom:6px solid #a91c22;
- box-shadow:0 8px 24px #0009
-}
-body[data-look=fc] header b{font:900 31px 'Russo One',sans-serif;letter-spacing:3px;color:#eee5d5;text-shadow:3px 3px #a91c22}
-body[data-look=fc] header i{font:inherit!important;color:inherit!important;background:none!important;border:0!important;box-shadow:none!important;text-shadow:2px 2px #a91c22!important}
-body[data-look=fc] header:after{
- content:'FIRST RULE: YOU DO NOT TALK ABOUT IT';
- display:block;margin-top:8px;padding:6px 8px;background:#a91c22;color:#fff;
- text-align:center;font:10px 'PT Mono',monospace;letter-spacing:2px
-}
-body[data-look=fc] main{max-width:660px}
-body[data-look=fc] .box{
- background:#e8dfca;color:#191514;border:1px solid #a99c83;border-radius:0;
- box-shadow:5px 5px 0 #710f14,0 12px 24px #0005;
- position:relative
-}
-body[data-look=fc] .box:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 5px,#6e5c4c 5px 6px)}
-body[data-look=fc] button,body[data-look=fc] .file{
- background:#a91c22;color:#fff;border:1px solid #661014;border-radius:0;
- box-shadow:3px 3px 0 #211715;font-family:'Russo One',sans-serif;
- text-transform:uppercase;letter-spacing:.3px
-}
-body[data-look=fc] button:hover,body[data-look=fc] .file:hover{background:#171514;color:#f2e8d5;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #a91c22}
-body[data-look=fc] button:active{transform:translate(3px,3px);box-shadow:none}
-body[data-look=fc] button[aria-current],body[data-look=fc] nav button[aria-current]{background:#e8dfca;color:#a91c22;border-color:#a91c22}
-body[data-look=fc] nav{background:#11100f;border-top:1px solid #a91c22}
-body[data-look=fc] nav button{background:#211b18;color:#eee5d5}
-body[data-look=fc] input,body[data-look=fc] textarea{background:#f3ecdc;color:#191514;border:2px solid #342925;border-radius:0;font-family:'PT Mono',monospace}
-body[data-look=fc] input:focus,body[data-look=fc] textarea:focus{outline:2px solid #a91c22;outline-offset:1px}
-body[data-look=fc] .ava{border:2px solid #a91c22;border-radius:0;filter:grayscale(.45) contrast(1.15)}
-body[data-look=fc] .bub{background:#d6cbb4;color:#191514;border:1px solid #8e806b;border-radius:0}
-body[data-look=fc] .bub.me{background:#a91c22;color:#fff;border-color:#661014}
-body[data-look=fc] .post .head{border-bottom:3px solid #a91c22;padding-bottom:7px}
-body[data-look=fc] .post .com{background:#d8cdb7;border-left:4px solid #a91c22;border-radius:0}
-body[data-look=fc] .post .pinned{background:#a91c22;color:white;border:0;border-radius:0;font:10px 'PT Mono',monospace;letter-spacing:1px}
-body[data-look=fc] .post.is-pinned{outline:2px solid #a91c22;outline-offset:3px}
-body[data-look=fc] #boom{background:#e8dfca;color:#191514;border:2px solid #a91c22;box-shadow:4px 4px 0 #a91c22}
-body[data-look=fc] .sms button{background:#211b18;color:#f0e9dc}
-@media(max-width:699px){
- body[data-look=uk] nav,body[data-look=fc] nav{padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
- body[data-look=uk] nav button,body[data-look=fc] nav button{font-size:13px;padding:5px 1px}
-}
-@media(prefers-reduced-motion:reduce){
- body[data-look=uk] *,body[data-look=fc] *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-}
-
-/* PIXEL — refreshed interface */
-:root{color-scheme:dark}
-body{transition:background .42s ease,color .3s ease}
-#nav button{transition:transform .2s,background .25s,color .25s;position:relative}
-#nav button[aria-current]:after{content:'';position:absolute;left:18%;right:18%;bottom:-4px;height:3px;border-radius:4px;background:currentColor;animation:navline .25s ease}
-@keyframes navline{from{transform:scaleX(.1);opacity:0}to{transform:scaleX(1);opacity:1}}
-main{animation:screen-in .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes screen-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.toast{position:fixed;z-index:9999;right:14px;top:14px;max-width:min(340px,calc(100vw - 28px));padding:14px 18px;box-shadow:0 12px 40px #0008;animation:toast-in .3s ease}
-@keyframes toast-in{from{opacity:0;transform:translateY(-12px) scale(.96)}to{opacity:1;transform:none}}
-.voice-card{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;min-width:190px;background:linear-gradient(135deg,#25252d,#111116);border:1px solid #ffffff25;color:#fff}
-.voice-card .voice-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#ff4b62,#a10f29);font-size:20px;box-shadow:0 0 18px #ff315566}
-.voice-card audio{width:min(230px,60vw);height:34px;filter:invert(.88) hue-rotate(160deg)}
-.voice-rec{width:46px;height:46px;border-radius:50%!important;background:linear-gradient(145deg,#ff596c,#a20d28)!important;color:white!important;border:2px solid #ff9aa6!important;box-shadow:0 0 0 5px #ff425522,0 6px 18px #0007!important;font-size:20px!important}
-.voice-rec.recording{animation:record-pulse 1.1s infinite;background:#d71936!important}
-@keyframes record-pulse{50%{box-shadow:0 0 0 11px #ff425522,0 0 24px #ff3344!important;transform:scale(1.05)}}
-.emoji-tray{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:#7772;border-radius:13px;margin:8px 0}
-.emoji-tray button{min-width:36px;padding:6px;font-size:19px}
-.attach-btn{width:42px;height:42px;border-radius:13px!important;font-size:19px!important}
-body[data-look=pizza]{--bg:#fff0d9;--card:#fffaf0;--ink:#4b2519;--line:#e7b77d;--blue:#d83c24;background:radial-gradient(circle at 15% 0,#ffe2a9,transparent 42%),linear-gradient(135deg,#fff1dc,#f7d8b8) fixed;color:#4b2519}
-body[data-look=pizza] header{background:linear-gradient(110deg,#a92320,#e34c2d 55%,#f2a13c);color:#fff;border-bottom:5px solid #6f2018;box-shadow:0 6px 20px #8d291b44}
-body[data-look=pizza] header b{font:900 32px 'Russo One',sans-serif;letter-spacing:2px;color:#fff;text-shadow:2px 3px #702018}
-body[data-look=pizza] header i{background:#fff2!important;color:#fff!important;border:1px solid #fff5!important;border-radius:8px!important;padding:1px 3px}
-body[data-look=pizza] .box{background:#fffaf0;color:#4b2519;border:2px solid #edc58e;border-radius:18px;box-shadow:0 7px 0 #e6bd8b,0 12px 24px #79391a16}
-body[data-look=pizza] button,body[data-look=pizza] .file{background:linear-gradient(180deg,#ef6540,#c93625);color:#fff;border:1px solid #a32b20;border-radius:13px;box-shadow:0 3px 0 #8e281e}
-body[data-look=pizza] button:hover{filter:brightness(1.08);transform:translateY(-2px)}
-body[data-look=pizza] input,body[data-look=pizza] textarea{background:#fff;color:#4b2519;border:2px solid #e8bd8c;border-radius:12px}
-body[data-look=pizza] nav{background:#8e241e}
-body[data-look=pizza] nav button{background:#a93227;color:#fff}
-body[data-look=pizza] nav button[aria-current]{background:#ffd17b;color:#702018}
-body[data-look=pizza] .bub{background:#fff4df;color:#4b2519;border-radius:16px}
-body[data-look=pizza] .bub.me{background:#f8c56d;color:#4b2519}
-body[data-look=pizza] .post .com{background:#fff0d8;border-radius:12px}
-body[data-look=pizza] .ava{border:2px solid #e15a36}
-body[data-look=pc]{--bg:#c0c0c0;--card:#dedede;--ink:#111;--line:#777;--blue:#174a9c;background:linear-gradient(135deg,#d9e5ee,#8ea9c2) fixed;color:#111;font-family:Tahoma,Arial,sans-serif}
-body[data-look=pc] header{background:linear-gradient(90deg,#0b246a,#3674ba);color:#fff;border:2px solid #fff;border-bottom-color:#555;box-shadow:inset 1px 1px #ffffff80}
-body[data-look=pc] header b{font:bold 29px Tahoma,sans-serif;color:white;text-shadow:2px 2px #142c60}
-body[data-look=pc] header i{font:inherit!important;background:none!important;color:white!important;border:0!important;box-shadow:none!important}
-body[data-look=pc] .box{background:#dedede;color:#111;border:2px solid;border-color:#fff #555 #555 #fff;border-radius:2px;box-shadow:2px 2px 0 #777}
-body[data-look=pc] button,body[data-look=pc] .file{background:linear-gradient(#fafafa,#c8c8c8);color:#111;border:2px solid;border-color:#fff #555 #555 #fff;border-radius:2px;box-shadow:none;font-family:Tahoma,sans-serif}
-body[data-look=pc] button:active{border-color:#555 #fff #fff #555;transform:translate(1px,1px)}
-body[data-look=pc] input,body[data-look=pc] textarea{background:#fff;color:#111;border:2px inset #aaa;border-radius:0}
-body[data-look=pc] nav{background:#b8c5d3}
-body[data-look=pc] nav button[aria-current]{background:#174a9c;color:#fff}
-body[data-look=pc] .bub{background:#fff;color:#111;border:1px solid #888;border-radius:3px}
-body[data-look=pc] .bub.me{background:#dce9ff}
-body[data-look=pc] .post .com{background:#eee;border:1px solid #aaa;border-radius:2px}
-body[data-look=pc] .ava{border:2px solid #555;border-radius:2px}
-body[data-look=fc] .voice-card,body[data-look=uk] .voice-card{border-radius:3px}
-body[data-look=fc] .voice-icon,body[data-look=uk] .voice-icon{border-radius:3px}
-@media(prefers-reduced-motion:reduce){main,#nav button,.toast{animation:none!important;transition:none!important}}
+nav button{min-width:0;font-size:14px;padding-left:2px;padding-right:2px}
 </style></head><body>
-<header><b aria-label="Pixel">Pixel</b><nav id="nav"></nav></header><main id="m"></main><button id="boom" type="button">Хаос!</button>
+<header><b aria-label="Пиксель"><i>П</i><i>и</i><i>к</i><i>с</i><i>е</i><i>л</i><i>ь</i></b><nav id="nav"></nav></header><main id="m"></main><button id="boom" type="button">Хаос!</button>
 <script>
-const tabs={profile:'Я',feed:'Лента',chat:'Чаты',saved:'Сохранённое',friends:'Друзья',set:'⚙'},looks={uk:'ULTRAKILL',fc:'БОЙЦОВСКИЙ КЛУБ',pizza:'ПИЦЦА',pc:'СТАРЫЙ КОМП'};
+const tabs={profile:'Я',feed:'Лента',chat:'Чаты',friends:'Друзья',set:'⚙'},looks={'':'Пицца',fnaf:'FNAF',ut:'Undertale',uk:'Ultrakill',tf:'TF2',mc:'Майнкрафт',pc:'Старый комп'};
 let gr=-1,people=false;
 let tab='feed',s={name:'Новичок',ava:'',posts:[{who:'Кот Борис',text:'Всем привет, я тут первый!',likes:3,com:[]}],msg:[['Кот Борис','Привет! Добавил тебя в друзья']]};
 try{s=JSON.parse(localStorage.px)||s}catch(e){}
@@ -370,36 +175,29 @@ function beep(){if(s.mute)return;try{ac=ac||new AudioContext();ac.resume();const
 const goals=()=>[['Первый пост',s.posts.some(p=>p.who!='Кот Борис')],['Писатель стены',(s.wall||[]).length>0],['Стикермейкер',(s.stickers||[]).length>0],['Своя компания',(s.groups||[]).length>0],['10 лайков',s.posts.reduce((n,p)=>n+p.likes,0)>=10],['Повелитель хаоса',!!s.boom,1],['Модник',(s.tried||[]).length>=4,1],['Голос эфира',s.msg.some(m=>m[1].startsWith('#au:')),1]];
 function check(){s.got=s.got||[];const fresh=goals().filter(([n,ok])=>ok&&!s.got.includes(n)).map(g=>g[0]);if(!fresh.length)return;s.got.push(...fresh);save();beep();const d=document.createElement('div');d.className='box toast';d.setAttribute('role','status');d.innerHTML=sm(4)+' <b>Достижение!</b><br>'+fresh.join(', ');document.body.append(d);setTimeout(()=>d.remove(),3000)}
 let mr;
-function notify(title,body){if(document.hidden&&'Notification'in window&&Notification.permission==='granted')new Notification(title,{body});else{const d=document.createElement('div');d.className='box toast';d.setAttribute('role','status');d.textContent=title+' — '+body;document.body.append(d);setTimeout(()=>d.remove(),3200)}}
-
 function sendVoice(blob){const r=new FileReader();r.onload=()=>{const v='#au:'+r.result;if(tab=='chat')s.msg.push(['me',v]);else if(s.groups[gr])s.groups[gr].msg.push(v);else return;save();draw()};r.readAsDataURL(blob)}
-async function rec(b){if(mr&&mr.state=='recording'){mr.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>parts.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());sendVoice(new Blob(parts,{type:mr.mimeType}))};mr.start();b.textContent='■';b.classList.add('recording');b.setAttribute('aria-label','Остановить запись');const cur=mr;setTimeout(()=>{if(cur.state=='recording')cur.stop()},30000)}catch(e){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=()=>i.files[0]&&sendVoice(i.files[0]);b.textContent='Выбрать аудио';b.removeAttribute('data-rec');b.onclick=()=>i.click()}}
+async function rec(b){if(mr&&mr.state=='recording'){mr.stop();return}try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),parts=[];mr=new MediaRecorder(st);mr.ondataavailable=e=>parts.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());sendVoice(new Blob(parts,{type:mr.mimeType}))};mr.start();b.textContent='⏹ Стоп';const cur=mr;setTimeout(()=>{if(cur.state=='recording')cur.stop()},30000)}catch(e){const i=document.createElement('input');i.type='file';i.accept='audio/*';i.onchange=()=>i.files[0]&&sendVoice(i.files[0]);b.textContent='Выбрать аудио';b.removeAttribute('data-rec');b.onclick=()=>i.click()}}
 document.oninput=e=>{if(e.target.id!='q')return;const q=e.target.value.toLowerCase();document.querySelectorAll('.post,.line').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(q))};
 function draw(){
 if(s.look=='vk')s.look='pc';
-if(!['uk','fc','pizza','pc'].includes(s.look))s.look='uk';document.body.dataset.look=s.look;s.groups=s.groups||[];s.friends=s.friends||['Кот Борис'];
+document.body.dataset.look=s.look||'';s.groups=s.groups||[];s.friends=s.friends||['Кот Борис'];
 if(!s.in){nav.innerHTML='';m.innerHTML=`<form data-f="auth" class="box"><b>${s.email?'Вход':'Регистрация'}</b>${s.email?'':'<p><input name="nick" placeholder="Ник" required maxlength="20"></p>'}<p><input name="email" type="email" placeholder="Почта" required></p><p><input name="pass" type="password" placeholder="Пароль (от 6 знаков)" required minlength="6"></p><button>${s.email?'Войти':'Создать аккаунт'}</button><p id="err" role="alert"></p><p>Это демо: не вводите настоящий пароль.</p></form>`;return}
 nav.innerHTML=Object.entries(tabs).map(([k,v])=>`<button data-t="${k}" ${k==tab?'aria-current="page"':''}>${v}</button>`).join('');
 let h='';
 if(tab=='profile')h=`<div class="box"><div class="row"><img class="ava" alt="аватар" src="${s.ava||face}"><input id="name" aria-label="Имя" value="${esc(s.name)}"></div><p><label for="bio">О себе</label><textarea id="bio" rows="3" maxlength="200" placeholder="Расскажите о себе">${esc(s.bio||'')}</textarea></p><p><label class="file">Сменить аватар<input type="file" accept="image/*" id="ava" hidden></label> <button data-out="1">Выйти</button></p></div>`;
-if(tab=='feed')h=`<p><input id="q" type="search" placeholder="Поиск по постам" aria-label="Поиск по постам" style="width:100%"></p><div class="box"><form data-f="post" class="row"><input name="t" placeholder="Что нового?"><button>Отправить</button></form><p><label class="file">Фото, видео или аудио<input type="file" accept="image/*,video/*,audio/*" id="up" hidden></label></p></div>`+s.posts.map((p,n)=>({p,n})).sort((a,b)=>Number(!!b.p.pinned)-Number(!!a.p.pinned)).map(({p,n})=>`<div class="box post ${p.pinned?'is-pinned':''}">${p.pinned?'<span class="pinned">📌 Закреплено</span>':''}<div class="row head"><img class="ava" alt="" src="${p.who=='Кот Борис'?face:s.ava||face}"><b>${esc(p.who)}</b></div><p>${pix(p.text||'')}</p>${p.src?(p.video=='audio'?`<audio controls src="${p.src}"></audio>`:p.video?`<video class="media" controls src="${p.src}"></video>`:`<div class="ph" data-dbl="${n}"><img class="media" alt="фото" src="${p.src}"></div>`):''}<div class="actions"><button data-like="${n}">♥ ${p.likes}</button> <button data-fav="${n}" aria-pressed="${!!p.fav}">${p.fav?'★ В избранном':'☆ В избранное'}</button>${p.who!='Кот Борис'?` <button data-editpost="${n}">✏️ Изменить</button> <button data-pin="${n}">${p.pinned?'Открепить':'📌 Закрепить'}</button> <button data-del="${n}">Удалить</button>`:''}</div><div class="reacts">${['😂','🔥','❤️','😮','💀'].map((r,i)=>`<button data-react="${n}" data-ri="${i}">${r} ${(p.reactions||{})[i]||0}</button>`).join('')}</div>${p.com.map(c=>`<p class="com">${pix(c)}</p>`).join('')}${bar()}<form data-f="com" data-n="${n}" class="row"><input name="t" placeholder="Комментарий"><button>OK</button></form></div>`).join('');
-if(tab=='chat'){const last=s.msg[s.msg.length-1][1];h=open?`<div class="box"><div class="row"><button data-back="1" aria-label="Назад">‹</button><img class="ava" alt="" src="${face}"><b>Кот Борис</b></div><div class="msgs">${s.msg.map(([w,t])=>`<div class="bub ${w=='me'?'me':''}">${t.startsWith('#au:')?`<div class="voice-card"><span class="voice-icon">♫</span><div><b>Голосовое</b><br><audio controls src="${t.slice(4)}"></audio></div></div>`:stk(t)}</div>`).join('')}</div>${stick()}<div class="emoji-tray">${['😀','😂','🥹','😍','😎','😭','😡','🤔','🔥','❤️','💀','👍','🎉','👀','🙏','✨'].map(x=>`<button type="button" data-emoji="${x}">${x}</button>`).join('')}</div>${bar()}<form data-f="msg" class="row"><label class="file attach-btn" title="Прикрепить">＋<input type="file" id="chatfile" accept="image/*,video/*,audio/*" hidden></label><input name="t" placeholder="Сообщение…" autocomplete="off"><button type="button" data-rec="1" class="voice-rec" aria-label="Записать голосовое">🎙</button><button aria-label="Отправить">➤</button></form></div>`:`<div class="box"><b>Сообщения</b><button class="dm" data-open="1"><img class="ava" alt="" src="${face}"><span><b>Кот Борис</b><br>${last.startsWith('#au:')?'Голосовое':/^#st\d+$/.test(last)?'Стикер':pix(last.slice(0,30))}</span></button></div>`}
-if(tab=='saved')h=`<div class="box"><b>🔖 Сохранённое</b><p>Личное пространство для заметок и файлов.</p>${(s.saved||[]).map((x,i)=>`<div class="com">${pix(x)} <button data-savedel="${i}">✕</button></div>`).join('')}<form data-f="saved" class="row"><input name="t" maxlength="1000" placeholder="Сохранить заметку…"><button>Сохранить</button></form></div>`;
+if(tab=='feed')h=`<p><input id="q" type="search" placeholder="Поиск по постам" aria-label="Поиск по постам" style="width:100%"></p><div class="box"><form data-f="post" class="row"><input name="t" placeholder="Что нового?"><button>Отправить</button></form><p><label class="file">Фото, видео или аудио<input type="file" accept="image/*,video/*,audio/*" id="up" hidden></label></p></div>`+s.posts.map((p,n)=>`<div class="box post"><div class="row head"><img class="ava" alt="" src="${p.who=='Кот Борис'?face:s.ava||face}"><b>${esc(p.who)}</b></div><p>${pix(p.text||'')}</p>${p.src?(p.video=='audio'?`<audio controls src="${p.src}"></audio>`:p.video?`<video class="media" controls src="${p.src}"></video>`:`<div class="ph" data-dbl="${n}"><img class="media" alt="фото" src="${p.src}"></div>`):''}<button data-like="${n}">♥ ${p.likes}</button> <button data-fav="${n}" aria-pressed="${!!p.fav}">${p.fav?'★ В избранном':'☆ В избранное'}</button>${p.who!='Кот Борис'?` <button data-del="${n}">Удалить</button>`:''}${p.com.map(c=>`<p class="com">${pix(c)}</p>`).join('')}${bar()}<form data-f="com" data-n="${n}" class="row"><input name="t" placeholder="Комментарий"><button>OK</button></form></div>`).join('');
+if(tab=='chat'){const last=s.msg[s.msg.length-1][1];h=open?`<div class="box"><div class="row"><button data-back="1" aria-label="Назад">‹</button><img class="ava" alt="" src="${face}"><b>Кот Борис</b></div><div class="msgs">${s.msg.map(([w,t])=>`<div class="bub ${w=='me'?'me':''}">${stk(t)}</div>`).join('')}</div>${stick()}${bar()}<form data-f="msg" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off"><button type="button" data-rec="1" aria-label="Голосовое">🎤</button><button aria-label="Отправить">➤</button></form></div>`:`<div class="box"><b>Сообщения</b><button class="dm" data-open="1"><img class="ava" alt="" src="${face}"><span><b>Кот Борис</b><br>${last.startsWith('#au:')?'Голосовое':/^#st\d+$/.test(last)?'Стикер':pix(last.slice(0,30))}</span></button></div>`}
 if(tab=='friends'){const g=s.groups[gr],pic=n=>n=='Кот Борис'?`<img class="ava" alt="" src="${face}">`:`<span class="ava letter">${esc([...n][0].toUpperCase())}</span>`;
-if(g){g.mem=g.mem||[];h=`<div class="box"><div class="row"><button data-gr="-1" aria-label="Назад">‹</button>${pic(g.name)}<div><b>${esc(g.name)}</b><br>участников: ${g.mem.length+1}</div></div><p><button data-people="1">${people?'Готово':'+ Добавить друзей'}</button></p>${people?s.friends.map((f,i)=>`<div class="row line">${pic(f)}<span class="grow">${esc(f)}</span><button data-mem="${i}">${g.mem.includes(f)?'Убрать':'Добавить'}</button></div>`).join('')+'<p><button data-gdel="1">Удалить группу</button></p>':`<p>Вы${g.mem.map(f=>', '+esc(f)).join('')}</p><div class="msgs">${g.msg.map(t=>`<div class="bub me">${t.startsWith('#au:')?`<div class="voice-card"><span class="voice-icon">♫</span><div><b>Голосовое</b><br><audio controls src="${t.slice(4)}"></audio></div></div>`:stk(t)}</div>`).join('')}</div>${stick()}${bar()}<form data-f="gmsg" class="row"><input name="t" placeholder="Сообщение в группу" autocomplete="off"><button type="button" data-rec="1" class="voice-rec" aria-label="Записать голосовое">🎙</button><button aria-label="Отправить">➤</button></form>`}</div>`}
+if(g){g.mem=g.mem||[];h=`<div class="box"><div class="row"><button data-gr="-1" aria-label="Назад">‹</button>${pic(g.name)}<div><b>${esc(g.name)}</b><br>участников: ${g.mem.length+1}</div></div><p><button data-people="1">${people?'Готово':'+ Добавить друзей'}</button></p>${people?s.friends.map((f,i)=>`<div class="row line">${pic(f)}<span class="grow">${esc(f)}</span><button data-mem="${i}">${g.mem.includes(f)?'Убрать':'Добавить'}</button></div>`).join('')+'<p><button data-gdel="1">Удалить группу</button></p>':`<p>Вы${g.mem.map(f=>', '+esc(f)).join('')}</p><div class="msgs">${g.msg.map(t=>`<div class="bub me">${stk(t)}</div>`).join('')}</div>${stick()}${bar()}<form data-f="gmsg" class="row"><input name="t" placeholder="Сообщение в группу" autocomplete="off"><button type="button" data-rec="1" aria-label="Голосовое">🎤</button><button aria-label="Отправить">➤</button></form>`}</div>`}
 else h=`<div class="box"><b>Друзья</b><p><input id="q" type="search" placeholder="Поиск друзей" aria-label="Поиск друзей" style="width:100%"></p>${s.friends.map(f=>`<div class="row line">${pic(f)}<span class="grow">${esc(f)}</span>${f=='Кот Борис'?'<button data-t="chat">Написать</button>':''}</div>`).join('')}<form data-f="friend" class="row"><input name="t" maxlength="20" placeholder="Ник друга"><button>Добавить</button></form></div><div class="box"><b>Группы</b>${s.groups.map((x,i)=>`<button class="dm" data-gr="${i}">${pic(x.name)}<span><b>${esc(x.name)}</b><br>участников: ${(x.mem||[]).length+1}</span></button>`).join('')||'<p>Групп пока нет.</p>'}<form data-f="group" class="row"><input name="t" maxlength="30" placeholder="Название группы"><button>Создать</button></form></div>`}
 if(tab=='profile'){const fav=s.posts.filter(p=>p.fav);h+=`<div class="box"><p>@${esc(s.user||'без_юзернейма')}</p><b>Избранное</b>${fav.map(p=>`<p>${esc(p.who)}: ${pix(p.text||'')}</p>${p.src&&!p.video?`<img class="media" alt="фото" src="${p.src}">`:''}`).join('')||'<p>Нажмите ☆ под постом, чтобы сохранить его.</p>'}</div>`}
 if(tab=='profile'){s.wall=s.wall||[];h+=`<div class="box"><b>Стена</b><form data-f="wall" class="row"><input name="t" maxlength="300" placeholder="Напишите на стене"><button>Ок</button></form>${s.wall.map((t,i)=>`<div class="row line">${s.ava?`<img class="ava" alt="" src="${s.ava}">`:`<img class="ava" alt="" src="${face}">`}<span class="grow"><b>${esc(s.name)}</b><br>${pix(t)}</span><button data-wdel="${i}" aria-label="Удалить запись">✕</button></div>`).join('')}</div><div class="box"><b>Достижения</b>${goals().map(([n,ok,x])=>`<p class="${ok?'':'lock'}">${ok?sm(4):'🔒'} ${x&&!ok?'Секретное достижение':n}</p>`).join('')}</div>`}
-if(tab=='set')h=`<div class="box"><b>Настройки</b><p><label for="user">Юзернейм</label></p><input id="user" maxlength="20" placeholder="например, pixel_cat" value="${esc(s.user||'')}"><p><button data-notify="1">Уведомления: ${'Notification'in window&&Notification.permission==='granted'?'включены':'настроить'}</button></p><p><button data-mute="1">Звуки: ${s.mute?'выкл':'вкл'}</button></p><p>Тема</p><div class="sms">${Object.entries(looks).map(([k,v])=>`<button data-look="${k}" ${k==(s.look||'')?'aria-current="true"':''}>${v}</button>`).join('')}</div></div>`;
+if(tab=='online'){const on=users.filter(u=>u.user&&(u.id==me||online(u)));m.innerHTML=`<div class="box"><b>Сейчас в сети: ${on.length}</b>${on.map(u=>who(u.id)).join('')}</div>`;return}
+if(tab=='set')h=`<div class="box"><b>Настройки</b><p><label for="user">Юзернейм</label></p><input id="user" maxlength="20" placeholder="например, pixel_cat" value="${esc(s.user||'')}"><p><button data-mute="1">Звуки: ${s.mute?'выкл':'вкл'}</button></p><p>Тема</p><div class="sms">${Object.entries(looks).map(([k,v])=>`<button data-look="${k}" ${k==(s.look||'')?'aria-current="true"':''}>${v}</button>`).join('')}</div></div>`;
 m.innerHTML=h+(picker?sheet():'');check()}
-document.onclick=e=>{const b=e.target.closest('button');if(!b)return;beep();if(b.dataset.rec){rec(b);return}
-if(b.dataset.emoji){const i=document.querySelector('form[data-f="msg"] input[name="t"]');if(i){i.value+=b.dataset.emoji;i.focus()}return}
-if(b.dataset.savedel!==undefined){s.saved.splice(+b.dataset.savedel,1);save();draw();return}if(b.dataset.wdel){s.wall.splice(+b.dataset.wdel,1);save();draw();return}if(b.dataset.notify){if('Notification'in window)Notification.requestPermission().then(()=>{notify('Pixel','Настройки уведомлений обновлены')});else notify('Pixel','Браузер не поддерживает уведомления');return}if(b.dataset.mute){s.mute=!s.mute;save();draw();return}if(b.dataset.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить?';return}s.posts.splice(+b.dataset.del,1);save();draw();return}if(b.dataset.pick){picker=b.dataset.pick=='1';draw();return}if(b.dataset.st){picker=false;const v='#st'+b.dataset.st;if(tab=='chat')s.msg.push(['me',v]);else s.groups[gr].msg.push(v);save();draw()}if(b.dataset.look!==undefined){s.look=b.dataset.look;s.tried=[...new Set([...(s.tried||[]),s.look])];save();draw()}if(b.dataset.fav){const p=s.posts[b.dataset.fav];p.fav=!p.fav;save();draw()}if(b.dataset.gr){gr=+b.dataset.gr;people=false;draw()}if(b.dataset.people){people=!people;draw()}if(b.dataset.mem){const g=s.groups[gr],f=s.friends[b.dataset.mem];g.mem=g.mem.includes(f)?g.mem.filter(x=>x!=f):[...g.mem,f];save();draw()}if(b.dataset.gdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить?';return}s.groups.splice(gr,1);gr=-1;people=false;save();draw()}if(b.dataset.sm){const i=b.closest('.sms').nextElementSibling.t;i.value+=codes[b.dataset.sm];i.focus();return}if(b.dataset.out){s.in=false;save();draw()}if(b.dataset.open){open=true;draw()}if(b.dataset.back){open=false;draw()}if(b.dataset.t){gr=-1;open=false;tab=b.dataset.t;draw()}if(b.dataset.like){s.posts[b.dataset.like].likes++;save();draw()}
-if(b.dataset.pin!==undefined){const p=s.posts[+b.dataset.pin];p.pinned=!p.pinned;save();draw()}
-if(b.dataset.editpost!==undefined){const p=s.posts[+b.dataset.editpost],v=prompt('Изменить текст поста:',p.text||'');if(v!==null){p.text=v.trim();p.edited=true;save();draw()}}
-if(b.dataset.react!==undefined){const p=s.posts[+b.dataset.react];p.reactions=p.reactions||{};const k=b.dataset.ri;p.reactions[k]=(p.reactions[k]||0)+1;save();draw()}};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;beep();if(b.dataset.rec){rec(b);return}if(b.dataset.wdel){s.wall.splice(+b.dataset.wdel,1);save();draw();return}if(b.dataset.mute){s.mute=!s.mute;save();draw();return}if(b.dataset.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить?';return}s.posts.splice(+b.dataset.del,1);save();draw();return}if(b.dataset.pick){picker=b.dataset.pick=='1';draw();return}if(b.dataset.st){picker=false;const v='#st'+b.dataset.st;if(tab=='chat')s.msg.push(['me',v]);else s.groups[gr].msg.push(v);save();draw()}if(b.dataset.look!==undefined){s.look=b.dataset.look;s.tried=[...new Set([...(s.tried||[]),s.look])];save();draw()}if(b.dataset.fav){const p=s.posts[b.dataset.fav];p.fav=!p.fav;save();draw()}if(b.dataset.gr){gr=+b.dataset.gr;people=false;draw()}if(b.dataset.people){people=!people;draw()}if(b.dataset.mem){const g=s.groups[gr],f=s.friends[b.dataset.mem];g.mem=g.mem.includes(f)?g.mem.filter(x=>x!=f):[...g.mem,f];save();draw()}if(b.dataset.gdel){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно удалить?';return}s.groups.splice(gr,1);gr=-1;people=false;save();draw()}if(b.dataset.sm){const i=b.closest('.sms').nextElementSibling.t;i.value+=codes[b.dataset.sm];i.focus();return}if(b.dataset.out){s.in=false;save();draw()}if(b.dataset.open){open=true;draw()}if(b.dataset.back){open=false;draw()}if(b.dataset.t){gr=-1;open=false;tab=b.dataset.t;draw()}if(b.dataset.like){s.posts[b.dataset.like].likes++;save();draw()}};
 async function auth(f){const email=f.email.value.trim().toLowerCase(),d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(email+f.pass.value)),hash=Array.from(new Uint8Array(d)).join('.');if(!s.email){const nick=f.nick.value.trim();if(!nick){err.textContent='Введите ник';return}Object.assign(s,{email,hash,name:nick})}else if(email!=s.email||hash!=s.hash){err.textContent='Неверная почта или пароль';return}s.in=true;save();draw()}
-document.onsubmit=e=>{e.preventDefault();const f=e.target;if(f.dataset.f=='auth'){auth(f);return}const t=f.t.value.trim();if(!t)return;const k=f.dataset.f;if(k=='saved'){s.saved=s.saved||[];s.saved.unshift(t)}if(k=='friend'&&!s.friends.includes(t))s.friends.push(t);if(k=='wall')(s.wall=s.wall||[]).unshift(t);if(k=='group')s.groups.push({name:t,msg:[]});if(k=='gmsg')s.groups[gr].msg.push(t);if(k=='post')s.posts.unshift({who:s.name,text:t,likes:0,com:[]});if(k=='com')s.posts[f.dataset.n].com.push(s.name+': '+t);if(k=='msg')s.msg.push(['me',t]);save();draw()};
+document.onsubmit=e=>{e.preventDefault();const f=e.target;if(f.dataset.f=='auth'){auth(f);return}const t=f.t.value.trim();if(!t)return;const k=f.dataset.f;if(k=='friend'&&!s.friends.includes(t))s.friends.push(t);if(k=='wall')(s.wall=s.wall||[]).unshift(t);if(k=='group')s.groups.push({name:t,msg:[]});if(k=='gmsg')s.groups[gr].msg.push(t);if(k=='post')s.posts.unshift({who:s.name,text:t,likes:0,com:[]});if(k=='com')s.posts[f.dataset.n].com.push(s.name+': '+t);if(k=='msg')s.msg.push(['me',t]);save();draw()};
 document.onchange=e=>{const el=e.target;if(el.id=='user'){s.user=el.value.replace(/[^a-zA-Z0-9_]/g,'');el.value=s.user;save()}if(el.id=='bio'){s.bio=el.value;save()}if(el.id=='name'){s.name=el.value||'Новичок';save()}const f=el.files&&el.files[0];if(!f)return;if(el.id=='stk'){sticker(f);return}if(el.id=='ava')shrink(f,256,u=>{s.ava=u;save();draw()});else{const add=(src,video)=>{s.posts.unshift({who:s.name,src,video,text:video=='audio'?f.name:'',likes:0,com:[]});save();draw()};f.type.startsWith('audio')?add(URL.createObjectURL(f),'audio'):f.type.startsWith('video')?add(URL.createObjectURL(f),true):shrink(f,640,u=>add(u,false))}};
 const ranks=[['D','#3fa9ff'],['C','#4cff5a'],['B','#ffd83d'],['A','#ff8a1f'],['S','#ff2a2a'],['SS','#ff2a2a'],['SSS','#ff2a2a']];
 setInterval(()=>{if(s.look!='uk'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const all=document.querySelectorAll('header i'),el=all[Math.random()*all.length|0];if(el.dataset.old)return;const [r,c]=ranks[Math.random()*ranks.length|0];el.dataset.old=el.textContent;el.textContent=r;el.style.color=c;setTimeout(()=>{el.textContent=el.dataset.old;delete el.dataset.old;el.style.color=''},800)},1500);
@@ -425,23 +223,23 @@ const pic=u=>`<img class="ava" alt="" src="${String(u.ava||'').startsWith('data:
 const who=id=>{const u=U(id);return `<button class="dm" data-x="open" data-id="${esc(id)}">${pic(u)}<span><b>${esc(u.nick)}</b><br>@${esc(u.user||'')}</span></button>`};
 const redraw=()=>draw();
 function watchWall(){offW?.();wall=[];if(view)offW=onSnapshot(query(collection(db,'users',view,'wall'),orderBy('at','desc'),limitToLast(50)),q=>{wall=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail)}
-onAuthStateChanged(au,u=>{offs.forEach(f=>f());offs=[];offM?.();offW?.();me=u?u.uid:null;view=me;peer=null;users=[];posts=[];admin=false;loaded=false;s.in=!!u;note='';
-if(u){conv=null;groups=[];offs.push(onSnapshot(query(collection(db,'groups'),where('members','array-contains',me)),q=>{groups=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail));offs.push(onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));loaded=true;const x=U(me);if(x.user){s.name=x.nick;s.ava=x.ava||'';s.user=x.user;admin=x.user.toLowerCase()=='nyvixie';save()}redraw()},fail),
+onAuthStateChanged(au,u=>{pinged=false;offs.forEach(f=>f());offs=[];offM?.();offW?.();me=u?u.uid:null;view=me;peer=null;users=[];posts=[];admin=false;loaded=false;s.in=!!u;note='';
+if(u){conv=null;groups=[];offs.push(onSnapshot(query(collection(db,'groups'),where('members','array-contains',me)),q=>{groups=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail));offs.push(onSnapshot(collection(db,'users'),q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));loaded=true;const x=U(me);if(x.user&&!pinged){pinged=true;setTimeout(ping)}if(x.user){s.name=x.nick;s.ava=x.ava||'';s.user=x.user;admin=x.user.toLowerCase()=='nyvixie';save()}redraw()},fail),
 onSnapshot(query(collection(db,'posts'),orderBy('at','desc'),limit(30)),q=>{posts=q.docs.map(d=>({id:d.id,...d.data()}));redraw()},fail),
 onSnapshot(collection(db,'banned'),q=>{banned=q.docs.map(d=>d.id);redraw()},fail));watchWall()}
 save();draw()});
 async function claim(nick,user){if(!/^[A-Za-z0-9_]{3,20}$/.test(user))throw{code:'юзернейм: 3–20 латинских букв, цифр или _'};const key=user.toLowerCase();if((await getDoc(doc(db,'usernames',key))).exists())throw{code:'этот юзернейм занят'};const b=writeBatch(db);b.set(doc(db,'usernames',key),{uid:me||au.currentUser.uid});b.set(doc(db,'users',au.currentUser.uid),{nick,user},{merge:true});await b.commit()}
-const postHtml=p=>`<div class="box post ${p.pinned?'is-pinned':''}">${p.pinned?'<span class="pinned">📌 Закреплено</span>':''}${who(p.uid)}<p>${pix(String(p.text||''))}${p.edited?' <small>(изменено)</small>':''}</p>${String(p.img||'').startsWith('data:image/')?`<img class="media" alt="фото" src="${esc(p.img)}">`:''}<div class="actions"><button data-x="like" data-id="${p.id}">♥ ${(p.likes||[]).length}</button>${p.uid==me||admin?` <button data-x="pinpost" data-id="${p.id}">${p.pinned?'Открепить':'📌 Закрепить'}</button> <button data-x="editpost" data-id="${p.id}">✏️ Изменить</button> <button data-x="delpost" data-id="${p.id}">Удалить</button>`:''}</div><div class="reacts">${['😂','🔥','❤️','😮','💀'].map((r,i)=>`<button data-x="reactpost" data-id="${p.id}" data-ri="${i}">${r} ${(p.reactions||{})['r'+i]?.length||0}</button>`).join('')}</div>${(p.comments||[]).map(c=>`<div class="com row cm">${pic(U(c.uid))}<span class="grow"><button type="button" class="nick" data-x="open" data-id="${esc(c.uid)}">${esc(U(c.uid).nick)}</button><br>${pix(String(c.text))}</span></div>`).join('')}<form data-f="ncom" data-id="${p.id}" class="row"><input name="t" data-k="c${p.id}" placeholder="Комментарий" maxlength="300"><button>OK</button></form></div>`;
+const postHtml=p=>`<div class="box post">${who(p.uid)}<p>${pix(String(p.text||''))}</p>${String(p.img||'').startsWith('data:image/')?`<img class="media" alt="фото" src="${esc(p.img)}">`:''}<button data-x="like" data-id="${p.id}">♥ ${(p.likes||[]).length}</button>${p.uid==me||admin?` <button data-x="delpost" data-id="${p.id}">Удалить</button>`:''}${(p.comments||[]).map(c=>`<div class="com row cm">${pic(U(c.uid))}<span class="grow"><button type="button" class="nick" data-x="open" data-id="${esc(c.uid)}">${esc(U(c.uid).nick)}</button><br>${pix(String(c.text))}</span></div>`).join('')}<form data-f="ncom" data-id="${p.id}" class="row"><input name="t" data-k="c${p.id}" placeholder="Комментарий" maxlength="300"><button>OK</button></form></div>`;
 const composer=`<div class="box"><form data-f="npost" class="row"><input name="t" data-k="post" placeholder="Что нового?" maxlength="1000"><button>Отправить</button></form><p><label class="file">Фото к посту<input type="file" accept="image/*" id="nphoto" hidden></label></p></div>`;
 function screen(){const mine=U(me),friends=mine.friends||[];
-if(tab=='feed')return composer+([...posts].sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(postHtml).join('')||'<div class="box">Постов пока нет.</div>');
+if(tab=='feed')return composer+(posts.map(postHtml).join('')||'<div class="box">Постов пока нет.</div>');
 if(tab=='friends'){const f=users.find(x=>x.user&&x.user.toLowerCase()==found);const ids=[...new Set([...friends,...users.filter(x=>(x.friends||[]).includes(me)).map(x=>x.id)])];
 return `<div class="box"><b>Найти по юзернейму</b><form data-f="nfind" class="row"><input name="t" data-k="find" placeholder="@юзернейм"><button>Найти</button></form>${found?(f?who(f.id):'<p>Никого не нашлось.</p>'):''}</div><div class="box"><b>Друзья</b>${ids.map(who).join('')||'<p>Пока никого.</p>'}</div>`}
 const u=U(view),isMe=view==me;
 return `<div class="box">${pic(u)} <b>${esc(u.nick)}</b><p>@${esc(u.user||'')}${u.user?.toLowerCase()=='nyvixie'?' · админ':''}</p>${isMe?`<label class="file">Сменить аватар<input type="file" accept="image/*" id="nava" hidden></label><form data-f="nnick" class="row"><input name="t" data-k="nick" maxlength="20" placeholder="Новый ник"><button>Сменить ник</button></form><p><textarea id="nbio" data-k="bio" maxlength="200" placeholder="О себе">${esc(u.bio||'')}</textarea></p><button data-out="1">Выйти</button>`:`<p>${esc(u.bio||'')}</p><button data-x="friend" data-id="${esc(view)}">${friends.includes(view)?'Убрать из друзей':'Добавить в друзья'}</button> <button data-x="msg" data-id="${esc(view)}">Написать</button>${admin?` <button data-x="ban" data-id="${esc(view)}">${banned.includes(view)?'Разбанить':'Забанить'}</button>`:''}`}</div>
-<div class="box"><b>Стена</b><form data-f="nwall" class="row"><input name="t" data-k="wall" maxlength="300" placeholder="Написать на стене"><button>OK</button></form>${wall.map(w=>`${who(w.uid)}<p class="com">${pix(String(w.text))}</p>${w.uid==me||isMe||admin?`<button data-x="delwall" data-id="${w.id}" aria-label="Удалить">✕</button>`:''}`).join('')}</div>${posts.filter(p=>p.uid==view).sort((a,b)=>Number(!!b.pinned)-Number(!!a.pinned)).map(postHtml).join('')}`}
+<div class="box"><b>Стена</b><form data-f="nwall" class="row"><input name="t" data-k="wall" maxlength="300" placeholder="Написать на стене"><button>OK</button></form>${wall.map(w=>`${who(w.uid)}<p class="com">${pix(String(w.text))}</p>${w.uid==me||isMe||admin?`<button data-x="delwall" data-id="${w.id}" aria-label="Удалить">✕</button>`:''}`).join('')}</div>${posts.filter(p=>p.uid==view).map(postHtml).join('')}`}
 let conv=null,groups=[],menu=null,replyTo=null,editing=null,sec=0,cancel=false,gset=false;
-const REACT=['😀','😂','🥹','😍','😎','😭','😡','🤔','🔥','❤️','💀','👍','🎉','👀','🙏','✨'];
+const REACT=['❤️','👍','👎','😂','😭','😮','😡','🔥','🎉','💀','🤡','👀','💯','🙏'];
 const preview=t=>t.startsWith('#au:')?'🎤 Голосовое':t.startsWith('#img:')?'Стикер':t.slice(0,60);
 const msgRef=id=>doc(db,...conv.path,'messages',id);
 function listen(c){offM?.();conv=c;list=[];menu=replyTo=editing=null;gset=false;note='';tab='chat';offM=onSnapshot(query(collection(db,...c.path,'messages'),orderBy('at'),limitToLast(100)),{includeMetadataChanges:true},q=>{list=q.docs.map(d=>({id:d.id,wait:d.metadata.hasPendingWrites,...d.data({serverTimestamps:'estimate'})}));if(tab=='chat')draw()},fail);draw()}
@@ -453,7 +251,7 @@ function chatScreen(){const av=n=>`<span class="ava letter">${esc([...n][0]||'?'
 if(!conv){const ids=[...new Set([...(mine.friends||[]),...users.filter(x=>(x.friends||[]).includes(me)).map(x=>x.id)])];
 return `<div class="box"><b>Личные</b>${ids.map(i=>`<button class="dm" data-peer="${esc(i)}">${pic(U(i))}<b>${esc(U(i).nick)}</b></button>`).join('')||'<p>Добавьте друга во вкладке «Друзья».</p>'}</div><div class="box"><b>Группы</b>${groups.map(g=>`<button class="dm" data-group="${g.id}">${av(String(g.name))}<span><b>${esc(g.name)}</b><br>участников: ${g.members.length}</span></button>`).join('')}<form data-f="ngroup" class="row"><input name="t" data-k="group" maxlength="30" placeholder="Название группы"><button>Создать</button></form></div>`}
 const g=conv.gid&&groups.find(x=>x.id==conv.gid);if(conv.gid&&!g)return '<div class="box"><button data-peer="">‹ Назад</button><p>Группа загружается или удалена.</p></div>';
-const u=!g&&U(conv.uid),head=`<div class="row"><button data-peer="" aria-label="Назад">‹</button>${g?av(String(g.name)):pic(u)}<b class="grow">${esc(g?g.name:u.nick)}</b>${g?'<button data-g="set">⚙</button>':''}</div>`;
+const u=!g&&U(conv.uid),head=`<div class="row"><button data-peer="" aria-label="Назад">‹</button>${g?av(String(g.name)):pic(u)}<b class="grow">${esc(g?g.name:u.nick)}${!g&&online(u)?' 🟢':''}</b>${g?'<button data-g="set">⚙</button>':''}</div>`;
 if(g&&gset){const own=g.owner==me;return `<div class="box">${head}<p><b>Участники</b></p>${g.members.map(who).join('')}${own?(mine.friends||[]).map(f=>`<div class="row line">${pic(U(f))}<span class="grow">${esc(U(f).nick)}</span><button data-g="mem" data-id="${esc(f)}">${g.members.includes(f)?'Убрать':'Добавить'}</button></div>`).join('')+'<p><button data-g="del">Удалить группу</button></p>':'<p><button data-g="leave">Выйти из группы</button></p>'}</div>`}
 if(document.visibilityState=='visible')list.filter(x=>x.from!=me&&!x.read).forEach(x=>{x.read=true;updateDoc(msgRef(x.id),{read:true}).catch(()=>{})});
 const bubble=x=>{const t=String(x.text),own=x.from==me,count={};Object.values(x.react||{}).forEach(e=>count[e]=(count[e]||0)+1);
@@ -462,6 +260,10 @@ const on=mr&&mr.state=='recording';
 return `<div class="box">${head}<div class="msgs">${list.map(bubble).join('')}</div>${stick()}${bar()}${replyTo||editing?`<div class="row quote"><span class="grow">${editing?'Изменение сообщения':esc(replyTo.name+': '+replyTo.text)}</span><button data-a="stop">✕</button></div>`:''}<form data-f="net" class="row"><input name="t" placeholder="Сообщение…" autocomplete="off">${on?'<button type="button" data-a="cancel">🗑</button>':''}<button type="button" data-rec="1" aria-label="Голосовое">${on?'⏹ '+sec+'с':'🎤'}</button><button aria-label="Отправить">➤</button></form></div>`}
 const oldStk=stk;
 stk=t=>t.startsWith('#img:data:image/')?`<img class="big" alt="стикер" src="${esc(t.slice(5))}">`:t.startsWith('#au:')&&!t.startsWith('#au:data:audio')&&!t.startsWith('#au:data:video')?'':oldStk(t);
+delete tabs.set;tabs.online='В сети';tabs.set='⚙';
+const online=u=>u.seen?.toMillis&&Date.now()-u.seen.toMillis()<150000;
+const ping=()=>{if(me&&document.visibilityState=='visible'&&U(me).user)updateDoc(doc(db,'users',me),{seen:serverTimestamp()}).catch(()=>{})};
+let pinged=false;setInterval(()=>{ping();if(tab=='online')draw()},60000);document.addEventListener('visibilitychange',ping);
 const oldDraw=draw;
 window.draw=()=>{const keep={},act=document.activeElement?.dataset?.k||(document.activeElement?.closest('[data-f=net]')?'net':null);document.querySelectorAll('[data-k]').forEach(i=>keep[i.dataset.k]=i.value);const n0=document.querySelector('[data-f=net] input');if(n0)keep.net=n0.value;
 const playing=[...document.querySelectorAll('.bub[data-msg] audio')].filter(a=>!a.paused);
@@ -483,9 +285,6 @@ if(x=='open'){view=id;tab='profile';note='';watchWall();draw()}
 if(x=='msg'){tab='chat';open_(id)}
 if(x=='friend')updateDoc(doc(db,'users',me),{friends:(U(me).friends||[]).includes(id)?arrayRemove(id):arrayUnion(id)}).catch(fail);
 if(x=='like')updateDoc(doc(db,'posts',id),{likes:(posts.find(p=>p.id==id).likes||[]).includes(me)?arrayRemove(me):arrayUnion(me)}).catch(fail);
-if(x=='pinpost'){const p=posts.find(v=>v.id==id);if(p&&(p.uid==me||admin))updateDoc(doc(db,'posts',id),{pinned:!p.pinned}).catch(fail)}
-if(x=='editpost'){const p=posts.find(v=>v.id==id);if(p&&(p.uid==me||admin)){const v=prompt('Изменить текст поста:',p.text||'');if(v!==null)updateDoc(doc(db,'posts',id),{text:v.trim(),edited:true}).catch(fail)}}
-if(x=='reactpost'){const p=posts.find(v=>v.id==id),i=Number(b.dataset.ri),key='r'+i;if(p){const arr=p.reactions?.[key]||[];updateDoc(doc(db,'posts',id),{['reactions.'+key]:arr.includes(me)?arrayRemove(me):arrayUnion(me)}).catch(fail)}}
 if(x=='delpost'||x=='delwall'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Точно?';return}deleteDoc(x=='delpost'?doc(db,'posts',id):doc(db,'users',view,'wall',id)).catch(fail)}
 if(x=='ban')(banned.includes(id)?deleteDoc(doc(db,'banned',id)):setDoc(doc(db,'banned',id),{at:serverTimestamp()})).catch(fail);return}
 const bub=e.target.closest('.bub[data-msg]');if(bub&&!b&&!e.target.closest('audio')){menu=menu==bub.dataset.msg?null:bub.dataset.msg;draw();return}
